@@ -86,7 +86,7 @@ class Read extends MX_Controller
 
         $content = $this->input->post('content', false);
 
-        if (!$content && strlen($content) > 3) {
+        if (!$content || strlen($content) <= 3) {
             die(lang("enter_message", "messages"));
         }
 
