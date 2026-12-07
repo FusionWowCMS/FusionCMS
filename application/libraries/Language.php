@@ -130,13 +130,21 @@ class Language
         $data = json_decode($json, true);
 
         if (is_array($data)) {
-            if (array_key_exists($this->language, $data)) {
+            if (array_key_exists($this->language, $data) && trim((string) $data[$this->language]) !== '') {
                 return $data[$this->language];
-            } elseif (array_key_exists($this->defaultLanguage, $data)) {
-                return $data[$this->defaultLanguage];
-            } else {
-                return reset($data);
             }
+
+            if (array_key_exists($this->defaultLanguage, $data) && trim((string) $data[$this->defaultLanguage]) !== '') {
+                return $data[$this->defaultLanguage];
+            }
+
+            foreach ($data as $value) {
+                if (trim((string) $value) !== '') {
+                    return $value;
+                }
+            }
+
+            return '';
         } else {
             return $json;
         }
