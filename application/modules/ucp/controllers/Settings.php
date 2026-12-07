@@ -144,7 +144,10 @@ class Settings extends MX_Controller
             die("4");
         }
 
-        if (strlen($location) > 32 && !ctype_alpha($location)) {
+        // A location longer than the column is always invalid; the old
+        // "&& !ctype_alpha()" only rejected long *non alphabetic* strings
+        // and let everything else through to the database.
+        if (strlen($location) > 32) {
             die(lang("location_error", "ucp"));
         }
 

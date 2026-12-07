@@ -229,7 +229,10 @@ $config['encryption_key'] = '';
 $config['cookie_prefix'] = '';
 $config['cookie_domain'] = '';
 $config['cookie_path'] = '/';
-$config['cookie_secure'] = true;
+// A "secure" cookie is silently dropped over plain HTTP, and with it the
+// CSRF cookie: every AJAX POST would then fail with a 403. Follow the
+// actual protocol, like base_url above.
+$config['cookie_secure'] = is_https();
 $config['cookie_expire'] = 60 * 60 * 24 * 30; // 30 days
 $config['cookie_httponly'] = false;
 $config['cookie_samesite'] = 'Lax';

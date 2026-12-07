@@ -1,3 +1,22 @@
+/**
+ * CSRF token for AJAX requests.
+ *
+ * The cookie is regenerated after every POST (csrf_regenerate = true), so
+ * Config.CSRF is only valid for the first request of a page. Reading the
+ * cookie at submit time keeps the token fresh without a page reload.
+ */
+function settingsCsrfToken() {
+	if (typeof getCookie === "function") {
+		var token = getCookie("csrf_cookie_name");
+
+		if (token) {
+			return token;
+		}
+	}
+
+	return (window.Config && Config.CSRF) ? Config.CSRF : "";
+}
+
 var Settings = {
 
 	wrongPassword: null,
@@ -30,7 +49,7 @@ var Settings = {
 		var values = {
 			old_password: $("#old_password").val(),
 			new_password: $("#new_password").val(),
-			csrf_token_name: Config.CSRF
+			csrf_token_name: settingsCsrfToken()
 		};
 
 		// Submit the request
@@ -38,9 +57,7 @@ var Settings = {
 			// Clear spinner
 			$("#settings_ajax").html('');
 
-			// Parse the JSON response (jQuery automatically parses if server sends correct Content-Type,
-			// but we can force dataType: 'json' in the $.post settings for safety)
-			if (data.status === 'success') {
+			if (data && data.status === 'success') {
 				Swal.fire({
 					html: data.message || lang("changes_saved", "ucp"),
 					icon: 'success',
@@ -48,7 +65,7 @@ var Settings = {
 						window.location = Config.URL + "login";
 					}
 				});
-			} else if (data.status === 'error') {
+			} else if (data && data.status === 'error') {
 				// Handle error based on its code
 				if (data.message === lang("invalid_pw", "ucp")) {
 					// Store the wrong value to avoid repeated attempts
@@ -62,7 +79,7 @@ var Settings = {
 			} else {
 				// Fallback for unexpected responses
 				Swal.fire({
-					html: data.message || data,
+					html: (data && data.message) ? data.message : String(data),
 					icon: 'error'
 				});
 			}
@@ -78,18 +95,9 @@ var Settings = {
 
 	submitInfo: function()
 	{
-		var value = $("#nickname_field").val(),
-			loc = $("#location_field").val(),
-			language;
-
-		if($("#language_field"))
-		{
-			language = $("#language_field").val();
-		}
-		else
-		{
-			language = 0;
-		}
+		var value = $("#nickname_field").val() || '',
+			loc = $("#location_field").val() || '',
+			language = $("#language_field").length ? $("#language_field").val() : 0;
 
 		if(value.length < 4 || value.length > 14)
 		{
@@ -116,13 +124,19 @@ var Settings = {
 				nickname: value,
 				location: loc,
 				language: language,
-				csrf_token_name: Config.CSRF
+				csrf_token_name: settingsCsrfToken()
 			},
 			function(data)
 			{
 				$("#settings_info_ajax").html("");
-				if(/1/.test(data))
-				{					
+
+				// The controller answers with a plain status code: 1 saved,
+				// 2 nickname taken, 3 invalid language, anything else is a
+				// human readable error message.
+				var result = String(data).trim();
+
+				if(result === "1")
+				{
 					Swal.fire({
 						text: lang("changes_saved", "ucp"),
 						icon: 'success',
@@ -131,14 +145,14 @@ var Settings = {
 						}
 					});
 				}
-				else if(/2/.test(data))
-				{					
+				else if(result === "2")
+				{
 					Swal.fire({
 						text: lang("nickname_taken", "ucp"),
 						icon: 'error'
 					});
 				}
-				else if(/3/.test(data))
+				else if(result === "3")
 				{
 					Swal.fire({
 						text: lang("invalid_language", "ucp"),
@@ -148,10 +162,16 @@ var Settings = {
 				else
 				{
 					Swal.fire({
-						text: data,
+						text: result,
 						icon: 'error'
 					});
 				}
+			}, 'text').fail(function(jqXHR, textStatus) {
+				$("#settings_info_ajax").html('');
+				Swal.fire({
+					html: 'Request failed: ' + textStatus,
+					icon: 'error'
+				});
 			});
 		}
 	}
