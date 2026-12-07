@@ -13,7 +13,7 @@
  */
 
 // UCP
-$lang['user_panel'] = "پنل مدیریت کاربر";
+$lang['user_panel'] = "پنل کاربری";
 $lang['account_overview'] = "نمای کلی حساب";
 $lang['account_characters'] = "کاراکترهای حساب";
 
