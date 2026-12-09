@@ -101,7 +101,14 @@ var Auth = {
 	resetFusionCaptcha: function () {
 		$('input[name="cap-token"]').val('');
 
-		const widget = document.querySelector('cap-widget');
+		// The popup login box and a themed sidebar login form can both be on
+		// the same page. Only reset the widget that belongs to this form,
+		// otherwise the sidebar widget would be reset instead of ours.
+		const scope = document.getElementById('temp-login-form')
+			|| document.querySelector('.login-form')
+			|| document;
+
+		const widget = scope.querySelector('cap-widget');
 		if (widget && typeof widget.reset === 'function') {
 			widget.reset();
 			widget.removeAttribute('disabled');
