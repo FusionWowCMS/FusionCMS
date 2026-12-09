@@ -42,3 +42,16 @@ $lang['yesterdayKills'] = "Yesterday kills";
 $lang['kills'] = "Total kills";
 $lang['honor'] = "Honor points";
 $lang['arena'] = "Arena points";
+// Talents, glyphs and collections
+$lang['talents'] = "Talents";
+$lang['points'] = "points";
+$lang['specialization'] = "Specialization";
+$lang['rank'] = "Rank";
+$lang['prime_glyphs'] = "Prime Glyphs";
+$lang['major_glyphs'] = "Major Glyphs";
+$lang['minor_glyphs'] = "Minor Glyphs";
+$lang['collections'] = "Mounts and Companions";
+$lang['mounts'] = "Mounts";
+$lang['companions'] = "Companions";
+$lang['mounts_empty'] = "This character has no mounts.";
+$lang['companions_empty'] = "This character has no companions.";

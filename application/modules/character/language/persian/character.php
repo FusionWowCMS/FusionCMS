@@ -42,3 +42,16 @@ $lang['yesterdayKills'] = "Yesterday kills";
 $lang['kills'] = "Total kills";
 $lang['honor'] = "Honor points";
 $lang['arena'] = "Arena points";
+// استعدادها، گلیف‌ها و مجموعه‌ها
+$lang['talents'] = "استعدادها";
+$lang['points'] = "امتیاز";
+$lang['specialization'] = "تخصص";
+$lang['rank'] = "رتبه";
+$lang['prime_glyphs'] = "گلیف‌های اصلی";
+$lang['major_glyphs'] = "گلیف‌های بزرگ";
+$lang['minor_glyphs'] = "گلیف‌های کوچک";
+$lang['collections'] = "مونت‌ها و پت‌ها";
+$lang['mounts'] = "مونت‌ها";
+$lang['companions'] = "پت‌ها";
+$lang['mounts_empty'] = "این کاراکتر هیچ مونتی ندارد.";
+$lang['companions_empty'] = "این کاراکتر هیچ کامپنیونی ندارد.";

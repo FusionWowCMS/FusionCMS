@@ -1,239 +1,950 @@
 <!-- Character Top.Start -->
 <div class="row top-bar">
     <div class="col-avatar">
-        <div class="avatar">
-            <img src="{$url}application/images/avatars/{$avatar}.gif"/>
-        </div>
     </div>
-    <div class="col-9 col-md-10 ps-4">
+    <div class="col-12 ps-4">
         <div class="d-flex h-100 align-items-center">
+            <div class="avatar">
+                <img src="{$url}application/images/avatars/{$avatar}.gif"/>
+            </div>
             <span class="h1 color-c{$class}">{$name}</span>
             <div class="border-start border-2 ms-3 ps-3">
-                <div class=""> {$raceName} {$className}</div>
-                <div class="">{if $guildName}<a href="{$url}guild/{$realmId}/{$guild}">❮{$guildName}❯</a>{/if} {$realmName}</div>
+                <div class=""><i class="fa-solid fa-swords"></i> {$itemLevel} ILVL</div>
+                <div class="">{$level} {$raceName} {$className} {if $guildName}<a class="color-gold" href="{$url}guild/{$realmId}/{$guild}">❮{$guildName}❯</a>{/if} {$realmName}</div>
             </div>
         </div>
+        <ul class="nav nav-pills mb-3" id="char-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="character-tab" data-bs-toggle="pill" data-bs-target="#character" type="button" role="tab" aria-controls="character" aria-selected="true">Character</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="achievements-tab" data-bs-toggle="pill" data-bs-target="#achievements" type="button" role="tab" aria-controls="achievements" aria-selected="true">Recent Achievements</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pvp-tab" data-bs-toggle="pill" data-bs-target="#pvp" type="button" role="tab" aria-controls="pvp" aria-selected="true">{lang("pvp", "character")}</button>
+            </li>
+            {if $talent_section || $talent_table}
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="talent-tab" data-bs-toggle="pill" data-bs-target="#talent" type="button" role="tab" aria-controls="talent" aria-selected="false" tabindex="-1">{lang('talents', 'character')}</button>
+                </li>
+            {/if}
+            {if $professions}
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="professions-tab" data-bs-toggle="pill" data-bs-target="#professions" type="button" role="tab" aria-controls="professions" aria-selected="true">Professions</button>
+                </li>
+            {/if}
+            {if isset($collections) && ($collections.mounts || $collections.companions)}
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="collections-tab" data-bs-toggle="pill" data-bs-target="#collections" type="button" role="tab" aria-controls="collections" aria-selected="false">{lang('collections', 'character')}</button>
+                </li>
+            {/if}
+        </ul>
     </div>
 </div>
 <!-- Character Top.End -->
 <hr class="my-5"/>
-<!-- Character Main.Start -->
-<div class="row {if $faction == 1}bg-faction alliance{elseif $faction == 2}bg-faction horde{/if}">
-	<div class="col-items">
-		<div class="item"><a></a>{$items.head}</div>
-		<div class="item"><a></a>{$items.neck}</div>
-		<div class="item"><a></a>{$items.shoulders}</div>
-		<div class="item"><a></a>{$items.back}</div>
-		<div class="item"><a></a>{$items.chest}</div>
-		<div class="item"><a></a>{$items.body}</div>
-		<div class="item"><a></a>{$items.tabard}</div>
-		<div class="item"><a></a>{$items.wrists}</div>
-	</div>
-	
-	<div class="col-main text-center pt-5">
-		<div class="char-avatar d-inline-block">
-			<i class="avatar shadow" style="background-image:url('{$url}/application/images/renderer/face/{$race}_{$gender}.png');"></i>
-			<div class="char-level bg-dark fw-bold shadow">{$level}</div>
-		</div>
-		<div class="avatar-text h1 my-3">{$name}</div>
-		
-	</div>
-	
-	<div class="col-items">
-		<div class="item"><a></a>{$items.hands}</div>
-		<div class="item"><a></a>{$items.waist}</div>
-		<div class="item"><a></a>{$items.legs}</div>
-		<div class="item"><a></a>{$items.feet}</div>
-		<div class="item"><a></a>{$items.finger1}</div>
-		<div class="item"><a></a>{$items.finger2}</div>
-		<div class="item"><a></a>{$items.trinket1}</div>
-		<div class="item"><a></a>{$items.trinket2}</div>
-	</div>
-</div>
 
-<div class="col-bottom d-flex justify-content-center">
-	<div class="item"><a></a>{$items.mainhand}</div>
-	<div class="item"><a></a>{$items.offhand}</div>
-	<div class="item"><a></a>{$items.ranged}</div>
-</div>
-<!-- Character Main.End -->
-<hr class="my-5" />
-<!-- Character Bars.Start -->
-<div class="row my-5" id="bars">
-	<div class="col-6">
-		{if isset($stats.maxhealth)}
-			{if $stats.maxhealth && $stats.maxhealth != "Unknown"}
-				<div id="health" class="">
-					<div class="d-flex justify-content-between">
-					<span class="text-upper h4">Health</span>
-					<span class="text-upper h4">{$stats.maxhealth}</span>
-					</div>
-					<div class="progress" style="height: 5px;">
-						<div class="progress-bar bg-health" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-					</div>
-				</div>
-			{/if}
-		{/if}		
-	</div>
-	<div class="col-6">
-		{if isset($secondBarValue)}
-			{if $secondBarValue && $secondBarValue != "Unknown"}
-				<div id="{$secondBar}" class="">
-					<div class="d-flex justify-content-between">
-					<span class="text-upper h4">{$secondBar}</span>
-					<span class="text-upper h4">{$secondBarValue}</span>
-					</div>
-					<div class="progress" style="height: 5px;">
-						<div class="progress-bar bg-{$secondBar|lower}" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-					</div>
-				</div>
-			{/if}
-		{/if}
-	</div>
-</div>
-<!-- Character Bars.End -->
+<div class="tab-content" id="pills-tabContent">
+    <div class="tab-pane fade show active" id="character" role="tabpanel" aria-labelledby="character-tab">
 
-<!--Characters Attributes.Start -->
-<div class="row" id="attributes">
-	<div class="col-md-6">
-		<div class="section-header">{lang("attributes", "character")}</div>
-		<div class="section-body">
-			<table class="table table-striped table-hover">
-				<tr>
-					<td>{lang("str", "character")}</td>
-					<td class="text-end">{if isset($stats.strength)}{$stats.strength}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				<tr>
-					<td>{lang("sta", "character")}</td>
-					<td class="text-end">{if isset($stats.stamina)}{$stats.stamina}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{if $stats && array_key_exists("agility", $stats)}
-				<tr>
-					<td>{lang("agi", "character")}</td>
-					<td class="text-end">{if isset($stats.agility)}{$stats.agility}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{/if}
-				<tr>
-					<td>{lang("int", "character")}</td>
-					<td class="text-end">{if isset($stats.intellect)}{$stats.intellect}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				
-				{if $stats && array_key_exists("spellPower", $stats)}
-				<tr>
-					<td>{lang("sp", "character")}</td>
-					<td class="text-end">{if isset($stats.spellPower)}{$stats.spellPower}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{/if}
-				
-				{if $stats && array_key_exists("attackPower", $stats)}
-				<tr>
-					<td>{lang("ap", "character")}</td>
-					<td class="text-end">{if isset($stats.attackPower)}{$stats.attackPower}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{/if}
+        <!-- Character Main.Start -->
+        <div class="row {if $faction == 1}bg-faction alliance{elseif $faction == 2}bg-faction horde{/if}">
+            <div class="col-items">
+                <div class="item"><a></a>{$items.head}</div>
+                <div class="item"><a></a>{$items.neck}</div>
+                <div class="item"><a></a>{$items.shoulders}</div>
+                <div class="item"><a></a>{$items.back}</div>
+                <div class="item"><a></a>{$items.chest}</div>
+                <div class="item"><a></a>{$items.body}</div>
+                <div class="item"><a></a>{$items.tabard}</div>
+                <div class="item"><a></a>{$items.wrists}</div>
+            </div>
 
-				{if $stats && array_key_exists("mastery", $stats)}
-				<tr>
-					<td>{lang("mastery", "character")}</td>
-					<td class="text-end">{if isset($stats.mastery)}{$stats.mastery}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{/if}
+            <div class="col-main text-center">
+                {if $customizations}
+                    <script type="text/javascript">
+                        $('#modelviewer-script').length || $('head').append('<script type="text/javascript" id="modelviewer-script" src="{$url}application/modules/character/js/viewer.min.js"><\/script>');
+                        let params;
+                    </script>
+                    <div class="character_model">
+                        <script type="text/javascript">
+                            $(window).on("load", function () {
+                                params = {
+                                    expansionId: {$expansionId},
+                                    gender: {$gender},
+                                    race: {$race},
+                                    customizations: {$customizations|json_encode},
+                                    class: {$class},
+                                    modelId: '{if $race == 52 || $race == 70}89{elseif ($race == 25 && $gender == 0) || ($race == 26 && $gender == 0)}47{elseif ($race == 25 && $gender == 1) || ($race == 26 && $gender == 1)}48{else}{$race + $gender+ ($race-1)}{/if}'
+                                };
 
-				{if $stats && array_key_exists("versatility", $stats)}
-				<tr>
-					<td>{lang("versatility", "character")}</td>
-					<td class="text-end">{if isset($stats.versatility)}{$stats.versatility}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{/if}
-			</table>
-			
-			<table class="table table-striped table-hover">
-				{if $stats && array_key_exists("resilience", $stats)}
-				<tr>
-					<td>{lang("res", "character")}</td>
-					<td class="text-end">{if isset($stats.resilience)}{$stats.resilience}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{/if}
-				
-				<tr>
-					<td>{lang("armor", "character")}</td>
-					<td class="text-end">{if isset($stats.armor)}{$stats.armor}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				<tr>
-					<td>{lang("block", "character")}</td>
-					<td class="text-end">{if isset($stats.blockPct)}{$stats.blockPct}%{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				<tr>
-					<td>{lang("dodge", "character")}</td>
-					<td class="text-end">{if isset($stats.dodgePct)}{$stats.dodgePct}%{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				<tr>
-					<td>{lang("parry", "character")}</td>
-					<td class="text-end">{if isset($stats.parryPct)}{$stats.parryPct}%{else}{lang("unknown", "character")}{/if}</td>
-				</tr>				
-			</table>
-			
-			<table class="table table-striped table-hover">
-				<tr>
-					<td>{lang("crit", "character")}</td>
-					<td class="text-end">{if isset($stats.critPct)}{$stats.critPct}%{else}{lang("unknown", "character")}{/if}</td>
-				</tr>		
-				<tr>
-					<td>{lang("ranged_crit", "character")}</td>
-					<td class="text-end">{if isset($stats.rangedCritPct)}{$stats.rangedCritPct}%{else}{lang("unknown", "character")}{/if}</td>
-				</tr>			
-				<tr>
-					<td>{lang("spell_crit", "character")}</td>
-					<td class="text-end">{if isset($stats.spellCritPct)}{$stats.spellCritPct}%{else}{lang("unknown", "character")}{/if}</td>
-				</tr>		
-				
-				{if $stats && array_key_exists("spirit", $stats)}
-				<tr>
-					<td>{lang("spirit", "character")}</td>
-					<td class="text-end">{if isset($stats.spirit)}{$stats.spirit}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>			
-				{/if}
-			</table>
-		</div>
-	</div>
-	<div class="col-md-6">
-		<div class="section-header">{lang("pvp", "character")}</div>
-		<div class="section-body">
-			<table class="table table-hover table-striped">
-				{if $pvp.todayKills !== false}
-				<tr>
-					<td>{lang("todayKills", "character")}</td>
-					<td class="text-end">{if isset($pvp.todayKills)}{$pvp.todayKills}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{/if}
-				{if $pvp.yesterdayKills !== false}
-				<tr>
-					<td>{lang("yesterdayKills", "character")}</td>
-					<td class="text-end">{if isset($pvp.yesterdayKills)}{$pvp.yesterdayKills}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{/if}
-				{if $pvp.totalKills !== false}
-				<tr>
-					<td>{lang("kills", "character")}</td>
-					<td class="text-end">{if isset($pvp.totalKills)}{$pvp.totalKills}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{/if}
-				
-				{if $pvp.honor !== false}
-				<tr>
-					<td>{lang("honor", "character")}</td>
-					<td class="text-end">{if isset($pvp.honor)}{$pvp.honor}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{/if}
-				
-				{if $pvp.arena !== false}
-				<tr>
-					<td>{lang("arena", "character")}</td>
-					<td class="text-end">{if isset($pvp.arena)}{$pvp.arena}{else}{lang("unknown", "character")}{/if}</td>
-				</tr>
-				{/if}
-			</table>
-		</div>
-	</div>
+                                setTimeout(() => Character.getModel3D(params, {count($equippedItems)}), 500);
+                            });
+                        </script>
+                        <a href="#3D" onclick="Character.getModel3D(params, {count($equippedItems)})" class="model_button nice_button">View in 3D</a>
+                    </div>
+                {else}
+                    <div class="char-avatar d-inline-block">
+                        <i class="avatar shadow" style="background-image:url('{$url}/application/images/renderer/face/{$race}_{$gender}.png');"></i>
+                        <div class="char-level bg-dark fw-bold shadow">{$level}</div>
+                    </div>
+                    <div class="avatar-text h1 my-3">{$name}</div>
+                {/if}
+            </div>
+
+            <div class="col-items">
+                <div class="item"><a></a>{$items.hands}</div>
+                <div class="item"><a></a>{$items.waist}</div>
+                <div class="item"><a></a>{$items.legs}</div>
+                <div class="item"><a></a>{$items.feet}</div>
+                <div class="item"><a></a>{$items.finger1}</div>
+                <div class="item"><a></a>{$items.finger2}</div>
+                <div class="item"><a></a>{$items.trinket1}</div>
+                <div class="item"><a></a>{$items.trinket2}</div>
+            </div>
+        </div>
+
+        <div class="col-bottom d-flex justify-content-center mt-5">
+            <div class="item"><a></a>{$items.mainhand}</div>
+            <div class="item"><a></a>{$items.offhand}</div>
+            <div class="item"><a></a>{$items.ranged}</div>
+        </div>
+        <!-- Character Main.End -->
+
+        <hr class="my-5"/>
+
+        <!--Characters Attributes.Start -->
+        <div class="row my-5">
+            <div class="col-3 mt-3">
+                {if isset($stats.maxhealth)}
+                    {if $stats.maxhealth && $stats.maxhealth != "Unknown"}
+                        <div class="color-stat-health">
+                            <div class="stats-image">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                     xmlns:xlink="http://www.w3.org/1999/xlink">
+                                    <g xmlns="http://www.w3.org/2000/svg" id="health">
+                                        <path d="M32.105 26.297c-3.863-9.098-14.842-6.841-14.914 3.719-.04 5.799 3.176 8.808 14.937 16.919 10.688-7.172 14.945-11.183 14.905-16.982-.073-10.586-11.244-12.391-14.928-3.656z"></path>
+                                        <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="stats-text">
+                                <span>{$stats.maxhealth|number_format}</span>
+                                <div class="stats-name">Health</div>
+                            </div>
+                        </div>
+                    {/if}
+                {/if}
+            </div>
+            {if isset($secondBarValue)}
+                {if $secondBarValue && $secondBarValue != "Unknown"}
+                    <div class="col-3 mt-3">
+                        <div class="color-stat-{$secondBar|lower}">
+                            <div class="stats-image">
+                                {if $secondBar|lower == 'mana'}
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                         xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <g xmlns="http://www.w3.org/2000/svg" id="mana">
+                                            <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                            <path d="M44.584 43.126l-7.489-11.73v-4.722h.425c1.753 0 3.335-1.432 3.335-3.29v-1.35c0-1.857-1.582-3.328-3.335-3.328H26.736c-1.753 0-3.428 1.471-3.428 3.328v1.35c0 1.857 1.674 3.29 3.428 3.29h.332v4.721l-7.442 11.731c-.26.407-.277.968-.059 1.401.218.433.652.739 1.115.739h22.892c.463 0 .874-.306 1.092-.739a1.464 1.464 0 00-.082-1.401zM29.378 32.543c.14-.219.197-.478.197-.742v-6.376c0-.734-.527-1.407-1.219-1.407h-1.62c-.371 0-.921-.241-.921-.633v-1.35c0-.393.55-.672.921-.672H37.52c.371 0 .829.28.829.672v1.35c0 .393-.458.633-.829.633h-1.619c-.692 0-1.312.673-1.312 1.407v6.376c0 .264.104.523.244.742l3.053 4.755H26.371l3.007-4.755z"></path>
+                                        </g>
+                                    </svg>
+                                {elseif $secondBar|lower == 'energy'}
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                         xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <g xmlns="http://www.w3.org/2000/svg" id="energy">
+                                            <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                            <g fill-rule="evenodd" clip-rule="evenodd">
+                                                <path d="M31.409 23.649c3.846-.227 7.227 1.088 9.833 2.731 1.498.945 3.643 2.645 5.151 4.214.595.619 1.327 1.131 1.327 1.795 0 1.025-2.203 2.685-2.887 3.277-3.192 2.763-7.219 5.516-12.72 5.541-3.937.017-6.724-1.368-9.286-2.966a27.61 27.61 0 01-5.073-4.058c-.528-.539-1.249-1.149-1.249-1.795 0-.982 2.086-2.63 2.731-3.2 2.147-1.893 4.385-3.451 7.18-4.526 1.484-.57 3.168-.905 4.993-1.013zm-4.292 5.306c-1.205 1.767-1.364 4.867 0 6.867 1.554 2.28 5.535 3.533 8.428 1.561 1.805-1.23 3.388-4.187 2.185-7.257-.853-2.178-3.225-4.031-6.321-3.668-1.818.213-3.408 1.2-4.292 2.497z"></path>
+                                                <path d="M31.565 30.516c1.667-.413 3.019.943 2.419 2.653-.278.792-1.451 1.514-2.653 1.093-.982-.344-1.446-1.653-1.092-2.653.15-.425.743-.949 1.326-1.093z"></path>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                {elseif $secondBar|lower == 'fury'}
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                         xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <g xmlns="http://www.w3.org/2000/svg" id="fury">
+                                            <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                            <path d="M32.111 16.668c-8.679 0-15.747 7.069-15.747 15.747s7.034 15.747 15.747 15.747a15.726 15.726 0 0015.747-15.747c.001-8.678-7.068-15.747-15.747-15.747zm-9.434 13.501a2.182 2.182 0 01-2.191-2.191c0-.438.097-.877.341-1.217l4.042 1.217a2.184 2.184 0 01-2.192 2.191zm14.999 8.182H26.719c-.292 0-.536-.243-.487-.536.243-3.068 2.825-5.454 5.941-5.454 3.117 0 5.698 2.386 5.99 5.454 0 .292-.195.536-.487.536zm3.555-8.182a2.182 2.182 0 01-2.191-2.191l4.042-1.217c.195.341.341.779.341 1.217a2.182 2.182 0 01-2.192 2.191z"></path>
+                                        </g>
+                                    </svg>
+                                {elseif $secondBar|lower == 'rage'}
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                         xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <g xmlns="http://www.w3.org/2000/svg" id="fury">
+                                            <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                            <path d="M32.111 16.668c-8.679 0-15.747 7.069-15.747 15.747s7.034 15.747 15.747 15.747a15.726 15.726 0 0015.747-15.747c.001-8.678-7.068-15.747-15.747-15.747zm-9.434 13.501a2.182 2.182 0 01-2.191-2.191c0-.438.097-.877.341-1.217l4.042 1.217a2.184 2.184 0 01-2.192 2.191zm14.999 8.182H26.719c-.292 0-.536-.243-.487-.536.243-3.068 2.825-5.454 5.941-5.454 3.117 0 5.698 2.386 5.99 5.454 0 .292-.195.536-.487.536zm3.555-8.182a2.182 2.182 0 01-2.191-2.191l4.042-1.217c.195.341.341.779.341 1.217a2.182 2.182 0 01-2.192 2.191z"></path>
+                                        </g>
+                                    </svg>
+                                {elseif $secondBar|lower == 'focus'}
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                         xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <g xmlns="http://www.w3.org/2000/svg" id="focus">
+                                            <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                            <g fill-rule="evenodd" clip-rule="evenodd">
+                                                <path d="M31.409 23.649c3.846-.227 7.227 1.088 9.833 2.731 1.498.945 3.643 2.645 5.151 4.214.595.619 1.327 1.131 1.327 1.795 0 1.025-2.203 2.685-2.887 3.277-3.192 2.763-7.219 5.516-12.72 5.541-3.937.017-6.724-1.368-9.286-2.966a27.61 27.61 0 01-5.073-4.058c-.528-.539-1.249-1.149-1.249-1.795 0-.982 2.086-2.63 2.731-3.2 2.147-1.893 4.385-3.451 7.18-4.526 1.484-.57 3.168-.905 4.993-1.013zm-4.292 5.306c-1.205 1.767-1.364 4.867 0 6.867 1.554 2.28 5.535 3.533 8.428 1.561 1.805-1.23 3.388-4.187 2.185-7.257-.853-2.178-3.225-4.031-6.321-3.668-1.818.213-3.408 1.2-4.292 2.497z"></path>
+                                                <path d="M31.565 30.516c1.667-.413 3.019.943 2.419 2.653-.278.792-1.451 1.514-2.653 1.093-.982-.344-1.446-1.653-1.092-2.653.15-.425.743-.949 1.326-1.093z"></path>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                {elseif $secondBar|lower == 'runic'}
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                         xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <g xmlns="http://www.w3.org/2000/svg" id="runic-power">
+                                            <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                            <path d="M25.176 18.471v12.816l-5.387-4.714v6.023l5.387 4.714v9.412h5.217V18.471zM39.047 46.722V33.906l5.387 4.714v-6.024l-5.387-4.713v-9.412h-5.218v28.251z"></path>
+                                        </g>
+                                    </svg>
+                                {/if}
+                            </div>
+                            <div class="stats-text">
+                                <span>{$secondBarValue|number_format}</span>
+                                <div class="stats-name">{$secondBar}</div>
+                            </div>
+                        </div>
+                    </div>
+                {/if}
+            {/if}
+            {if $stats && array_key_exists("strength", $stats)}
+                <div class="col-3 mt-3">
+                    <div class="color-stat-strength">
+                        <div class="stats-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                 xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g xmlns="http://www.w3.org/2000/svg" id="strength">
+                                    <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                    <path d="M49.771 31.52H47.57v-6.691c0-.821-.672-1.492-1.492-1.492-.821 0-1.492.672-1.492 1.492 0-.821-.672-1.492-1.492-1.492s-1.494.671-1.494 1.491c0-.821-.672-1.492-1.492-1.492s-1.492.672-1.492 1.492v6.691H25.608v-6.691c0-.821-.672-1.492-1.492-1.492s-1.492.672-1.492 1.492c0-.821-.672-1.492-1.492-1.492s-1.492.672-1.492 1.492c0-.821-.672-1.492-1.492-1.492-.821 0-1.492.672-1.492 1.492v6.691h-2.201v2.154h2.201v6.691c0 .821.672 1.492 1.492 1.492.821 0 1.492-.672 1.492-1.492 0 .821.672 1.492 1.492 1.492s1.492-.672 1.492-1.492c0 .821.672 1.492 1.492 1.492s1.492-.672 1.492-1.492v-6.691h13.007v6.691c0 .821.672 1.492 1.492 1.492s1.492-.672 1.492-1.492c0 .821.672 1.492 1.492 1.492s1.492-.672 1.492-1.492c0 .821.672 1.492 1.492 1.492.821 0 1.492-.672 1.492-1.492v-6.691h2.201V31.52z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="stats-text">
+                            <span>{if isset($stats.strength)}{$stats.strength|number_format}{else}{lang("unknown", "character")}{/if}</span>
+                            <div class="stats-name">{lang("str", "character")}</div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
+            {if $stats && array_key_exists("stamina", $stats)}
+                <div class="col-3 mt-3">
+                    <div class="color-stat-stamina">
+                        <div class="stats-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                 xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g xmlns="http://www.w3.org/2000/svg" id="stamina">
+                                    <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                    <path d="M37.832 31.246h-4.29v-4.259h-2.861v4.259h-4.254v2.864h4.254v4.259h2.861V34.11h4.29z"></path>
+                                    <path d="M32.111 15.676L15.129 32.678 32.111 49.68l16.983-17.002-16.983-17.002zM19.169 32.678l12.943-12.957 12.943 12.957-12.944 12.958-12.942-12.958z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="stats-text">
+                            <span>{if isset($stats.stamina)}{$stats.stamina|number_format}{else}{lang("unknown", "character")}{/if}</span>
+                            <div class="stats-name">{lang("sta", "character")}</div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
+            {if $stats && array_key_exists("agility", $stats)}
+                <div class="col-3 mt-3">
+                    <div class="color-stat-agility">
+                        <div class="stats-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                 xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g xmlns="http://www.w3.org/2000/svg" id="agility">
+                                    <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                    <path d="M46.804 34.219c.179 3.128-6.415 10.197-7.82 4.58-.414-1.655.806-3.86 1.905-5.034.877-.937 3.26-2.676 4.614-2.312.515.139 1.057.698 1.159 1.126l.142 1.64zm-8.215-1.839c-4.919-.719-1.104-7.935 1.369-9.446 2.494-1.524 5.354.637 4.918 3.456-.325 2.104-3.862 6.345-6.287 5.99zm-1.392-13.102c1.996 2.27-2.691 9.045-5.34 8.312-4.923-1.363-.48-8.416 1.495-9.475.671-.36 1.341-.582 2.183-.27l1.662 1.433zm-15.139 9.51c-2.339-2.141.838-8.034 3.039-9.299 3.92-2.253 3.392 5.612 2.012 7.496-.858 1.172-2.537 2.562-3.989 2.618l-1.062-.815zm14.093 12.24c-.003.132.003.234.019.295.493 1.816 1.522 3.409-.036 5.133-1.427 1.579-4.028 1.509-5.731.345-1.638-1.12-2.027-3.49-3.449-4.853-1.705-1.634-3.554-1.703-5.701-2.009-2.349-.335-3.406-2.041-3.771-4.325-.376-2.355.885-3.062 3.061-3.379 1.45-.211 2.958-.352 4.245-1.081 2.406-1.364 2.797-3.668 5.762-1.705 1.754 1.161 3.994 2.469 5.233 4.215.733 1.033 1.435 1.805 1.283 2.982-.187 1.461-.875 2.806-.915 4.382z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="stats-text">
+                            <span>{if isset($stats.agility)}{$stats.agility|number_format}{else}{lang("unknown", "character")}{/if}</span>
+                            <div class="stats-name">{lang("agi", "character")}</div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
+            {if $stats && array_key_exists("intellect", $stats)}
+                <div class="col-3 mt-3">
+                    <div class="color-stat-{lang("int", "character")|lower}">
+                        <div class="stats-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                 xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g xmlns="http://www.w3.org/2000/svg" id="intellect">
+                                    <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                    <path d="M28.832 44.802h6.559v-1.101h-6.559v1.101zm1.078 2.202h4.402v-1.101H29.91v1.101zm2.246-28.625h-.09c-1.078 0-9.704.127-9.704 11.01 0 2.696 1.5 4.496 2.949 6.234 1.255 1.507 2.442 2.928 2.442 4.776V42.6h8.715v-2.202c0-1.848 1.187-3.269 2.442-4.776 1.449-1.737 2.949-3.537 2.949-6.234.001-10.882-8.624-11.009-9.703-11.009z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="stats-text">
+                            <span>{if isset($stats.intellect)}{$stats.intellect|number_format}{else}{lang("unknown", "character")}{/if}</span>
+                            <div class="stats-name">{lang("int", "character")}</div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
+            {if $stats && array_key_exists("spellPower", $stats)}
+                <div class="col-3 mt-3">
+                    <div class="color-stat-{lang("sp", "character")|lower}">
+                        <div class="stats-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" class="icon-svg"
+                                 xmlns:svg="http://www.w3.org/2000/svg">
+                                <path d="m57.35,42.64a27.25,27.25 0 0 0 2.15,-10.64c0,-3.68 -0.72,-7.26 -2.15,-10.64l0,-14.6l-14.56,0a27.17,27.17 0 0 0 -10.68,-2.18c-3.7,0 -7.29,0.74 -10.68,2.18l-14.56,0l0,14.6a27.26,27.26 0 0 0 -2.15,10.64c0,3.69 0.73,7.26 2.15,10.64l0,14.6l14.56,0a27.19,27.19 0 0 0 10.68,2.18c3.7,0 7.3,-0.74 10.68,-2.18l14.56,0l0,-14.6zm-1.5,-34.38l0,10.06a27.46,27.46 0 0 0 -1.02,-1.63c-0.06,-0.1 -0.13,-0.19 -0.2,-0.29a27.28,27.28 0 0 0 -1.19,-1.59c-0.13,-0.16 -0.26,-0.32 -0.39,-0.48a27.23,27.23 0 0 0 -1.55,-1.7a27.29,27.29 0 0 0 -2.17,-1.94a27.12,27.12 0 0 0 -1.57,-1.19c-0.11,-0.07 -0.2,-0.14 -0.31,-0.21a27.75,27.75 0 0 0 -1.64,-1.03l10.04,0zm-47.48,0l10.04,0c-0.56,0.32 -1.11,0.67 -1.64,1.03c-0.11,0.07 -0.2,0.14 -0.3,0.21c-0.55,0.38 -1.07,0.78 -1.58,1.19a27.33,27.33 0 0 0 -2.17,1.94l-0.02,0.02a27.11,27.11 0 0 0 -1.92,2.16a26.91,26.91 0 0 0 -1.19,1.59c-0.07,0.1 -0.14,0.19 -0.2,0.29c-0.36,0.53 -0.7,1.07 -1.02,1.63l0,-10.06zm0,47.48l0,-10.06c0.32,0.56 0.66,1.1 1.02,1.63c0.06,0.1 0.13,0.19 0.2,0.28a27.14,27.14 0 0 0 1.58,2.08c0.49,0.58 1,1.16 1.54,1.7l0,0a27.15,27.15 0 0 0 2.18,1.94c0.51,0.42 1.03,0.81 1.58,1.19c0.1,0.07 0.19,0.14 0.3,0.21c0.53,0.36 1.08,0.71 1.64,1.03l-10.04,0zm13.5,0.07a25.83,25.83 0 0 1 -13.56,-13.61a25.77,25.77 0 0 1 -2.09,-10.2c0,-3.54 0.7,-6.97 2.09,-10.2a25.84,25.84 0 0 1 13.56,-13.61a25.7,25.7 0 0 1 10.24,-2.11c3.55,0 7,0.71 10.24,2.11a25.84,25.84 0 0 1 13.57,13.61a25.77,25.77 0 0 1 2.08,10.2c0,3.54 -0.7,6.97 -2.08,10.2a25.83,25.83 0 0 1 -13.57,13.6a25.69,25.69 0 0 1 -10.24,2.12a25.68,25.68 0 0 1 -10.24,-2.11zm33.98,-0.07l-10.04,0c0.57,-0.32 1.11,-0.67 1.65,-1.03c0.1,-0.07 0.2,-0.14 0.3,-0.21a27.52,27.52 0 0 0 1.57,-1.18c0.16,-0.14 0.32,-0.27 0.48,-0.4a27.7,27.7 0 0 0 1.69,-1.54l0.04,-0.04a27,27 0 0 0 1.9,-2.15c0.42,-0.52 0.81,-1.04 1.19,-1.59c0.06,-0.09 0.14,-0.19 0.2,-0.29c0.36,-0.53 0.7,-1.07 1.02,-1.63l0,10.06z"
+                                      id="svg_1"/>
+                                <path d="m29.41,27.74a1.65,1.6 0 0 0 0,1.75c0.59,1.02 0.41,3.42 -0.82,3.5s-4.24,-0.8 -4.92,-2.62a23.35,22.58 0 0 1 -0.98,-3.79s0.38,-0.94 0.58,-1.67s1.13,-1.02 1.73,-1.17s3.06,-1.53 4.71,-2.18s6.36,0.22 7.72,1.31s3.62,3.42 4.22,6.42s0.22,7.06 -0.38,8.44a17.59,17.01 0 0 1 -2.68,3.85c-0.3,0.22 -2.39,2.62 -4.92,2.77s-3.51,1.45 -3.51,1.45a18.28,17.67 0 0 1 -4.12,0c-2.8,-0.22 -5.07,-0.94 -5.44,-1.31s-2.34,-1.38 -2.34,-0.22a9.61,9.29 0 0 0 0.35,2.84c0.25,0.73 1.23,1.48 1.53,1.67a12.9,12.47 0 0 0 4.53,1.75a30.88,29.85 0 0 0 3.53,0.65c1.8,0.29 3.46,0.58 5.8,0s2.94,-0.94 3.69,-1.02a18.9,18.27 0 0 0 4.66,-1.75a5.62,5.43 0 0 0 1.35,-1.23c0.15,-0.29 0,-1.6 0.9,-1.9s2.89,-1.82 4.09,-4.81s1.94,-6.11 2.02,-7.35a54.96,53.14 0 0 0 -0.51,-7.21c-0.23,-0.73 -0.68,-1.53 -0.83,-2.11s-1.73,-0.95 -2.26,-1.82s-0.38,-1.67 -0.68,-2.03a16.27,15.73 0 0 0 -7.93,-5.39c-4.82,-1.39 -2.26,-0.49 -3.24,-0.66a10.36,10.02 0 0 0 -1.6,-0.14s-2.01,0.49 -2.55,0.43s-1.39,-0.73 -1.71,-0.73s-0.76,0.15 -2.31,0.58s-5.46,2.19 -6.06,2.91s-1.73,1.75 -2.78,3.19s-1.1,2.42 -2.13,2.86s-0.98,2.4 -0.83,3.27a48.29,46.69 0 0 0 0.98,4.81c0.38,1.09 -0.28,1.02 0.51,1.98s0.28,1.53 1.81,2.55s3.8,3.56 6.06,3.8s4.89,0.37 6.02,0.07s3.76,-1.31 4.52,-2.19s2.18,-4.15 1.51,-5.67s-2.94,-3.73 -4.75,-4.17s-2.31,-0.28 -2.55,0.29z"
+                                      id="svg_2"/>
+                            </svg>
+                        </div>
+                        <div class="stats-text">
+                            <span>{if isset($stats.spellPower)}{$stats.spellPower|number_format}{else}{lang("unknown", "character")}{/if}</span>
+                            <div class="stats-name">{lang("sp", "character")}</div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
+            {if $stats && array_key_exists("spirit", $stats)}
+                <div class="col-3 mt-3">
+                    <div class="color-stat-{lang("spirit", "character")|lower}">
+                        <div class="stats-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                 xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g xmlns="http://www.w3.org/2000/svg" id="haste">
+                                    <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                    <path d="M33.446 23.135c-.89 0-1.612.722-1.612 1.612v8.049l-4.079 4.078a1.611 1.611 0 102.28 2.28l4.551-4.55c.302-.302.472-.712.472-1.14v-8.716a1.61 1.61 0 00-1.612-1.613zm-1.335-6.467c-8.509 0-15.431 6.92-15.431 15.427 0 8.506 6.922 15.426 15.431 15.426s15.431-6.92 15.431-15.426c0-8.507-6.922-15.427-15.431-15.427zM19.179 38.606a14.322 14.322 0 01-1.545-6.511c0-7.981 6.495-14.473 14.477-14.473v2.097c-6.826 0-12.379 5.552-12.379 12.376 0 1.959.444 3.831 1.32 5.566l-1.873.945zm12.932 4.91c-6.3 0-11.426-5.124-11.426-11.422 0-6.298 5.126-11.422 11.426-11.422s11.426 5.124 11.426 11.422c0 6.298-5.126 11.422-11.426 11.422z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="stats-text">
+                            <span>{if isset($stats.spirit)}{$stats.spirit|number_format}{else}{lang("unknown", "character")}{/if}</span>
+                            <div class="stats-name">{lang("spirit", "character")}</div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
+            {if $stats && array_key_exists("attackPower", $stats)}
+                <div class="col-3 mt-3">
+                    <div class="color-stat-{lang("ap", "character")|lower}">
+                        <div class="stats-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                 xmlns:xlink="http://www.w3.org/1999/xlink"> /// TODO
+                                <g xmlns="http://www.w3.org/2000/svg" id="stamina">
+                                    <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                    <g id="svg_2">
+                                        <path d="m14.64,44.07c-0.66,0.7 -1.03,1.63 -1.03,2.62c0,0.99 0.37,1.92 1.03,2.62c0.66,0.7 1.54,1.08 2.48,1.08c0.94,0 1.82,-0.39 2.48,-1.08c0.47,-0.49 0.79,-1.11 0.94,-1.78l2.37,-2.5c0,0 0,0 0,0s0,0 0,0l1.46,-1.54l1.83,1.93c0.14,0.15 0.33,0.23 0.53,0.23c0.2,0 0.39,-0.08 0.53,-0.23l1.77,-1.87c0.29,-0.31 0.29,-0.81 0,-1.12l-1.64,-1.73l16.05,-12.23c0.18,-0.13 0.29,-0.34 0.31,-0.57l0.77,-9.26c0.02,-0.23 -0.06,-0.46 -0.22,-0.63c-0.16,-0.17 -0.38,-0.25 -0.6,-0.23l-8.78,0.82c-0.22,0.02 -0.41,0.14 -0.54,0.32l-11.6,16.92l-1.64,-1.73c-0.14,-0.15 -0.33,-0.23 -0.53,-0.23s-0.39,0.08 -0.53,0.23l-1.77,1.87c-0.29,0.31 -0.29,0.81 0,1.12l1.83,1.93l-3.83,4.04c-0.64,0.16 -1.22,0.49 -1.69,0.99zm2.48,4.73c-0.54,0 -1.04,-0.22 -1.42,-0.62c-0.38,-0.4 -0.59,-0.93 -0.59,-1.5c0,-0.57 0.21,-1.1 0.59,-1.5c0.3,-0.32 0.69,-0.53 1.11,-0.59c0,0 0,0 0,0c0.1,-0.02 0.21,-0.03 0.31,-0.03c0.54,0 1.04,0.22 1.42,0.62c0.06,0.06 0.11,0.12 0.16,0.19c0.34,0.46 0.49,1.05 0.41,1.64c-0.07,0.45 -0.26,0.85 -0.56,1.17c-0.38,0.4 -0.88,0.62 -1.42,0.62zm18.29,-28.65l7.54,-0.7l-0.67,7.95l-15.97,12.16l-0.69,-0.73l13.52,-14.25c0.29,-0.31 0.29,-0.81 0,-1.12c-0.29,-0.31 -0.77,-0.31 -1.06,0l-13.52,14.25l-0.69,-0.73l11.54,-16.83zm-14.78,15.65l6.82,7.19l-0.71,0.75l-1.83,-1.93c0,0 0,0 0,0l-3.15,-3.32c0,0 0,0 0,0l-1.83,-1.93l0.71,-0.75zm2.68,6.57l-0.93,0.98l-2.09,-2.2l0.93,-0.98l2.09,2.2zm-4.08,-0.1l2.09,2.2l-0.9,0.95c-0.01,-0.01 -0.01,-0.03 -0.02,-0.04c-0.01,-0.03 -0.02,-0.06 -0.03,-0.09c-0.01,-0.04 -0.03,-0.07 -0.04,-0.1c-0.01,-0.03 -0.02,-0.06 -0.04,-0.09c-0.02,-0.03 -0.03,-0.07 -0.05,-0.1c-0.01,-0.03 -0.03,-0.06 -0.04,-0.08c-0.02,-0.03 -0.04,-0.07 -0.05,-0.1c-0.02,-0.03 -0.03,-0.05 -0.05,-0.08c-0.02,-0.03 -0.04,-0.07 -0.06,-0.1c-0.02,-0.03 -0.03,-0.05 -0.05,-0.08c-0.02,-0.03 -0.05,-0.07 -0.07,-0.1c-0.02,-0.02 -0.03,-0.05 -0.05,-0.07c-0.03,-0.04 -0.06,-0.07 -0.09,-0.11c-0.01,-0.02 -0.03,-0.04 -0.04,-0.05c-0.04,-0.05 -0.09,-0.1 -0.14,-0.15c-0.04,-0.05 -0.09,-0.09 -0.13,-0.13c-0.02,-0.01 -0.03,-0.03 -0.05,-0.04c-0.03,-0.03 -0.06,-0.06 -0.09,-0.08c-0.02,-0.02 -0.04,-0.03 -0.06,-0.05c-0.03,-0.02 -0.06,-0.05 -0.09,-0.07c-0.02,-0.02 -0.04,-0.03 -0.06,-0.05c-0.03,-0.02 -0.06,-0.04 -0.09,-0.06c-0.02,-0.01 -0.04,-0.03 -0.07,-0.04c-0.03,-0.02 -0.06,-0.04 -0.09,-0.06c-0.02,-0.01 -0.05,-0.03 -0.07,-0.04c-0.03,-0.02 -0.06,-0.03 -0.09,-0.05c-0.02,-0.01 -0.05,-0.03 -0.07,-0.04c-0.03,-0.02 -0.06,-0.03 -0.1,-0.05c-0.02,-0.01 -0.05,-0.02 -0.07,-0.03c-0.03,-0.01 -0.07,-0.03 -0.1,-0.04c-0.02,-0.01 -0.04,-0.02 -0.05,-0.02l0.9,-0.94z"
+                                              id="svg_4"/>
+                                        <path d="m26.17,26.17l0,-9.63c0,-0.44 -0.34,-0.79 -0.75,-0.79s-0.75,0.35 -0.75,0.79l0,9.63c0,0.44 0.34,0.79 0.75,0.79s0.75,-0.35 0.75,-0.79z"
+                                              id="svg_5"/>
+                                        <path d="m34.89,15.49l0,-3.09c0,-0.44 -0.34,-0.79 -0.75,-0.79s-0.75,0.35 -0.75,0.79l0,3.09c0,0.44 0.34,0.79 0.75,0.79s0.75,-0.35 0.75,-0.79z"
+                                              id="svg_6"/>
+                                        <path d="m35.83,37.94c0,0.44 0.34,0.79 0.75,0.79l9.13,0c0.41,0 0.75,-0.35 0.75,-0.79s-0.34,-0.79 -0.75,-0.79l-9.13,0c-0.41,0 -0.75,0.35 -0.75,0.79z"
+                                              id="svg_7"/>
+                                        <path d="m49.64,27.95l-2.93,0c-0.42,0 -0.75,0.35 -0.75,0.79s0.34,0.79 0.75,0.79l2.93,0c0.41,0 0.75,-0.35 0.75,-0.79s-0.34,-0.79 -0.75,-0.79z"
+                                              id="svg_8"/>
+                                        <path d="m46.69,16.63l0.97,-1.03c0.29,-0.31 0.29,-0.81 0,-1.12c-0.29,-0.31 -0.77,-0.31 -1.06,0l-0.97,1.03c-0.29,0.31 -0.29,0.81 0,1.12c0.15,0.15 0.34,0.23 0.53,0.23s0.38,-0.08 0.53,-0.23z"
+                                              id="svg_9"/>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="stats-text">
+                            <span>{if isset($stats.attackPower)}{$stats.attackPower|number_format}{else}{lang("unknown", "character")}{/if}</span>
+                            <div class="stats-name">{lang("ap", "character")}</div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
+            {if $stats && array_key_exists("critPct", $stats)}
+                <div class="col-3 mt-3">
+                    <div class="color-stat-{lang("crit", "character")|lower}">
+                        <div class="stats-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                 xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g xmlns="http://www.w3.org/2000/svg" id="critical-strike">
+                                    <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                    <path d="M32.111 29.689a2.989 2.989 0 100 5.977 2.989 2.989 0 000-5.977z"></path>
+                                    <path d="M41.603 33.535l9.219-.857-9.219-.857a9.542 9.542 0 00-8.634-8.633l-.857-9.218-.857 9.218c-4.574.41-8.224 4.06-8.634 8.633l-9.219.857 9.219.857c.41 4.573 4.06 8.224 8.634 8.633l.857 9.218.857-9.218c4.573-.41 8.224-4.06 8.634-8.633zm-8.527 7.472l.215-2.313h-2.36l.215 2.313a8.399 8.399 0 01-7.365-7.364l2.313.215v-2.359l-2.313.215a8.399 8.399 0 017.365-7.364l-.215 2.313h2.36l-.215-2.313a8.399 8.399 0 017.365 7.364l-2.314-.215v2.359l2.314-.215a8.398 8.398 0 01-7.365 7.364z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="stats-text">
+                            <span>{if isset($stats.critPct)}{$stats.critPct|number_format}%{else}{lang("unknown", "character")}{/if}</span>
+                            <div class="stats-name">{lang("crit", "character")}</div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
+            {if $stats && array_key_exists("armor", $stats)}
+                <div class="col-3 mt-3">
+                    <div class="color-stat-{lang("armor", "character")|lower}">
+                        <div class="stats-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                 xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g xmlns="http://www.w3.org/2000/svg" id="critical-strike">
+                                    <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                    <path d="M34.78,38.44 L34.78,48.27 C34.78,49.59 36.260000000000005,50.44 37.379999999999995,49.75 L47.63,43.39 C48.28,42.980000000000004 48.59,42.18 48.38,41.43 C47.17,37.11 46.17,32.53 46.17,28.03 C46.17,21.89 39.82,17.25 35.269999999999996,14.379999999999999 C35.129999999999995,14.29 34.980000000000004,14.18 34.82,14.08 C34.15,13.61 33.260000000000005,13 32.5,13 C31.74,13 30.85,13.61 30.17,14.08 C30.01,14.18 29.86,14.29 29.72,14.379999999999999 C25.18,17.25 18.83,21.89 18.83,28.03 C18.83,32.53 17.83,37.11 16.62,41.43 C16.41,42.18 16.72,42.980000000000004 17.38,43.39 L27.630000000000003,49.75 C28.74,50.44 30.22,49.59 30.22,48.27 L30.22,32.33 C30.22,31.83 29.91,31.39 29.45,31.23 L24.3,29.49 C23.759999999999998,29.31 23.39,28.8 23.39,28.22 C23.39,27.48 23.990000000000002,26.880000000000003 24.72,26.880000000000003 L40.29,26.880000000000003 C41.03,26.880000000000003 41.620000000000005,27.48 41.620000000000005,28.22 C41.620000000000005,28.8 41.25,29.31 40.71,29.49 L35.57,31.23 C35.11,31.39 34.79,31.83 34.79,32.33 L34.79,38.44 L34.78,38.44 zM34.78,38.44 "
+                                          id="svg_2"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="stats-text">
+                            <span>{if isset($stats.armor)}{$stats.armor|number_format}{else}{lang("unknown", "character")}{/if}</span>
+                            <div class="stats-name">{lang("armor", "character")}</div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
+            {if $stats && array_key_exists("mastery", $stats)}
+                <div class="col-3 mt-3">
+                    <div class="color-stat-{lang("mastery", "character")|lower}">
+                        <div class="stats-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                 xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g xmlns="http://www.w3.org/2000/svg" id="mastery">
+                                    <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                    <path d="M46.934 26.287c-1.107 0-2.004.885-2.004 1.976 0 .31.079.599.208.861l-6.74 4.691-.387-8.422c1.064-.048 1.914-.906 1.914-1.967 0-1.091-.898-1.976-2.005-1.976-1.107 0-2.004.885-2.004 1.976 0 .732.408 1.364 1.008 1.705l-4.812 8.237-4.812-8.237a1.962 1.962 0 001.008-1.705c0-1.091-.897-1.976-2.004-1.976s-2.004.885-2.004 1.976c0 1.061.85 1.919 1.914 1.967l-.387 8.422-6.74-4.691c.129-.261.208-.551.208-.861 0-1.092-.897-1.976-2.005-1.976-1.107 0-2.004.885-2.004 1.976s.897 1.976 2.004 1.976c.298 0 .578-.068.832-.183l5.048 13.236c2.178-.849 5.377-1.385 8.943-1.385s6.764.536 8.942 1.385l5.048-13.236c.254.115.534.183.832.183 1.107 0 2.005-.885 2.005-1.976-.001-1.091-.899-1.976-2.006-1.976z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="stats-text">
+                            <span>{if isset($stats.mastery)}{$stats.mastery|number_format}{else}{lang("unknown", "character")}{/if}</span>
+                            <div class="stats-name">{lang("mastery", "character")}</div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
+            {if $stats && array_key_exists("versatility", $stats)}
+                <div class="col-3 mt-3">
+                    <div class="color-stat-{lang("versatility", "character")|lower}">
+                        <div class="stats-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="icon-svg"
+                                 xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g xmlns="http://www.w3.org/2000/svg" id="versatility">
+                                    <path d="M57.355 42.637A27.245 27.245 0 0059.501 32c0-3.685-.724-7.262-2.146-10.637V6.756H42.794a27.168 27.168 0 00-10.683-2.172c-3.702 0-7.295.733-10.683 2.172H6.867v14.606A27.256 27.256 0 004.722 32c0 3.687.724 7.264 2.145 10.637v14.607h14.561a27.19 27.19 0 0010.683 2.173c3.701 0 7.294-.734 10.683-2.173h14.561V42.637zm-1.5-34.381v10.068a27.462 27.462 0 00-1.021-1.636c-.065-.098-.138-.19-.204-.286a27.278 27.278 0 00-1.188-1.591c-.13-.161-.26-.322-.393-.481a27.235 27.235 0 00-1.545-1.704 27.292 27.292 0 00-2.174-1.94 27.119 27.119 0 00-1.573-1.182c-.102-.071-.2-.147-.303-.217a27.755 27.755 0 00-1.642-1.031h10.043zm-47.488 0h10.042c-.562.324-1.108.67-1.643 1.032-.102.069-.199.145-.3.215-.541.376-1.066.772-1.577 1.185a27.331 27.331 0 00-2.173 1.939l-.017.018a27.115 27.115 0 00-1.919 2.164 26.908 26.908 0 00-1.19 1.593c-.066.096-.138.188-.203.285-.358.533-.7 1.077-1.021 1.636V8.256zm0 47.488V45.676c.321.56.664 1.105 1.022 1.638.064.096.135.186.2.281a27.14 27.14 0 001.581 2.072c.494.587 1.002 1.16 1.543 1.702l.002.002a27.154 27.154 0 002.173 1.94c.512.414 1.037.81 1.579 1.187.101.07.197.146.299.215.535.361 1.081.707 1.642 1.031H8.367zm13.502.062A25.834 25.834 0 018.306 42.2 25.768 25.768 0 016.222 32c0-3.538.701-6.969 2.084-10.199A25.836 25.836 0 0121.869 8.194a25.696 25.696 0 0110.242-2.111c3.553 0 6.998.71 10.242 2.111A25.838 25.838 0 0155.916 21.8 25.769 25.769 0 0158.001 32c0 3.536-.701 6.968-2.085 10.199a25.828 25.828 0 01-13.563 13.606 25.693 25.693 0 01-10.242 2.111 25.679 25.679 0 01-10.242-2.11zm33.986-.062H45.813c.562-.324 1.108-.67 1.642-1.031.103-.069.2-.146.302-.216a27.52 27.52 0 001.571-1.181c.163-.132.325-.263.484-.398a27.704 27.704 0 001.69-1.541l.035-.038a26.998 26.998 0 001.907-2.152c.412-.513.807-1.04 1.182-1.583.068-.098.141-.192.208-.292.357-.532.699-1.076 1.02-1.635v10.067z"></path>
+                                    <path d="M40.128 30.517l3.792 1.018 4.647-4.652-.674-2.517-3.432 3.436-3.833-1.028-1.027-3.839 3.431-3.436-2.513-.674-4.646 4.652 1.016 3.798-2.898 2.902-6.569-6.577 1.893-1.895 4.978-2.562-7.639-.103-1.893 1.895-.721-.722-2.975 2.979.721.722-2.118 2.121-1.758.496-2.254 2.257 3.957 3.961 2.253-2.256.496-1.76-.033-.033 2.119-2.121 6.568 6.576-2.786 2.79-3.793-1.018-4.646 4.652.674 2.517 3.431-3.436 3.834 1.029 1.027 3.838-3.432 3.436 2.513.674 4.647-4.652-1.017-3.798 2.786-2.789 8.621 8.632 2.975-2.979-8.621-8.632z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="stats-text">
+                            <span>{if isset($stats.versatility)}{$stats.versatility|number_format}{else}{lang("unknown", "character")}{/if}</span>
+                            <div class="stats-name">{lang("versatility", "character")}</div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
+        </div>
+        <!-- Characters Attributes.End -->
+    </div>
+
+    {if $talent_section || $talent_table}
+    <div class="tab-pane fade" id="talent" role="tabpanel" aria-labelledby="talent-tab">
+        {if $talent_section}
+        <!--Characters Talent.Start -->
+        <div class="row mt-5 char-talents">
+            <h2>{lang('talents', 'character')}</h2>
+
+            <div class="char-talents-head">
+                {if !empty($talent_section.era_label)}
+                    <span class="char-talents-era">{$talent_section.era_label}</span>
+                {/if}
+                {if $talent_section.mode == 'grid' && $talent_section.slots}
+                    <span class="char-talents-total"><b>{$talent_section.chosen}</b> / {$talent_section.slots}</span>
+                {elseif $talent_section.points}
+                    <span class="char-talents-total"><b>{$talent_section.points}</b> {lang('points', 'character')}</span>
+                {/if}
+            </div>
+
+            {if $talent_section.spec.name}
+                <div class="char-spec">
+                    {if $talent_section.spec.icon}
+                        <i class="char-spec-icon" style="background-image:url('{$CI->config->item('api_item_icons')}/large/{$talent_section.spec.icon}.jpg');"></i>
+                    {/if}
+                    <div class="char-spec-meta">
+                        <span>{lang('specialization', 'character')}</span>
+                        <b>{$talent_section.spec.name}</b>
+                    </div>
+                    {if $talent_section.spec.points}
+                        <span class="char-spec-points"><b>{$talent_section.spec.points}</b> {lang('points', 'character')}</span>
+                    {/if}
+                </div>
+            {/if}
+
+            {* Classic trees: vanilla, the burning crusade, wrath and cataclysm.
+               The markup reuses the talent-page / talent-col / talent classes the
+               module already ships, so the classic look stays untouched. *}
+            {if $talent_section.mode == 'tree'}
+                <div class="char-trees">
+                    {foreach from=$talent_section.trees item=tree}
+                        <div class="talent-section char-tree">
+                            <div class="talent-title char-tree-head">
+                                <img class="rounded-circle" src="{$CI->config->item('api_item_icons')}/medium/{$tree.icon}.jpg" alt="{$tree.name|escape}">
+                                {$tree.name}
+                                <span class="char-tree-points">{$tree.points}</span>
+                            </div>
+
+                            <div class="talent-page">
+                                {foreach from=$tree.table item=row}
+                                    <div class="talent-row">
+                                        {foreach from=$row item=cell}
+                                            {if $cell}
+                                                <div class="talent-col">
+                                                    <div class="talent {if $cell.points == 0}inactive{elseif $cell.points == $cell.max_rank}full{/if}" points="{$cell.points}/{$cell.max_rank}">
+                                                        {if isset($cell.arrows) && $cell.arrows}
+                                                            {foreach from=$cell.arrows item=arrow}
+                                                                <div class="arrow {$arrow.pointing} step-{if $arrow.pointing == "up"}{$arrow.rows * 2}{elseif $arrow.pointing == "upleft" || $arrow.pointing == "upright"}1{else}0{/if}"></div>
+                                                            {/foreach}
+                                                        {/if}
+                                                        <div class="talent-icon" style="background-image:url('{$CI->config->item('api_item_icons')}/large/{strtolower($cell.icon)}.jpg');"></div>
+                                                    </div>
+
+                                                    <div class="char-tt">
+                                                        <b class="char-tt-name">{$cell.name}</b>
+                                                        {if $cell.rank}<span class="char-tt-sub">{$cell.rank}</span>{/if}
+                                                        <div class="char-tt-body">{$cell.tooltip|escape:'html'|nl2br}</div>
+                                                        <div class="char-tt-rank">
+                                                            <span>{lang('rank', 'character')}</span>
+                                                            <b>{$cell.points} / {$cell.max_rank}</b>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {else}
+                                                <div class="talent-col"></div>
+                                            {/if}
+                                        {/foreach}
+                                    </div>
+                                {/foreach}
+                            </div>
+                        </div>
+                    {/foreach}
+                </div>
+
+            {* Dragonflight and later: node trees (class, specialisation, hero) *}
+            {elseif $talent_section.mode == 'modern'}
+                <div class="char-modern">
+                    {foreach from=$talent_section.trees item=tree}
+                        <div class="char-modern-tree is-{$tree.kind}">
+                            <div class="char-modern-head">
+                                <i class="char-modern-icon" style="background-image:url('{$CI->config->item('api_item_icons')}/medium/{$tree.icon}.jpg');"></i>
+                                <b class="char-modern-name">{$tree.name}</b>
+                                <span class="char-modern-points">{$tree.points}</span>
+                            </div>
+
+                            <div class="char-modern-grid" style="--node-cols:{$tree.cols};">
+                                {foreach from=$tree.grid item=row}
+                                    <div class="char-modern-row">
+                                        {foreach from=$row item=cell}
+                                            {if $cell}
+                                                <div class="char-modern-node{if $cell.selected} is-selected{/if}{if $cell.node_type == 3} is-choice{/if}">
+                                                    <span class="char-modern-frame">
+                                                        <span class="char-modern-node-icon" style="background-image:url('{$CI->config->item('api_item_icons')}/large/{$cell.icon}.jpg');"></span>
+                                                        {if $cell.selected && $cell.max_rank > 1}
+                                                            <span class="char-modern-rank">{$cell.points}/{$cell.max_rank}</span>
+                                                        {/if}
+                                                    </span>
+
+                                                    <div class="char-tt">
+                                                        <b class="char-tt-name">{$cell.name}</b>
+                                                        {if $cell.rank}<span class="char-tt-sub">{$cell.rank}</span>{/if}
+                                                        <div class="char-tt-body">{$cell.tooltip|escape:'html'|nl2br}</div>
+                                                        <div class="char-tt-rank">
+                                                            <span>{lang('rank', 'character')}</span>
+                                                            <b>{$cell.points} / {$cell.max_rank}</b>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {else}
+                                                <div class="char-modern-node is-empty"></div>
+                                            {/if}
+                                        {/foreach}
+                                    </div>
+                                {/foreach}
+                            </div>
+                        </div>
+                    {/foreach}
+                </div>
+
+            {* Mists of pandaria and later: one choice per row *}
+            {elseif $talent_section.mode == 'grid'}
+                <div class="char-tier-grid">
+                    {foreach from=$talent_section.grid item=row}
+                        <div class="char-tier-row">
+                            <span class="char-tier-level{if $row.level == 0} is-blank{/if}">{if $row.level}{$row.level}{/if}</span>
+
+                            <div class="char-tier-cells" style="--tier-cols:{$talent_section.cols};">
+                                {foreach from=$row.cells item=cell}
+                                    <div class="char-tier-cell">
+                                        {if $cell}
+                                            <div class="char-tier-talent{if $cell.selected} is-selected{/if}">
+                                                <span class="char-tier-frame">
+                                                    <span class="char-tier-icon" style="background-image:url('{$CI->config->item('api_item_icons')}/large/{strtolower($cell.icon)}.jpg');"></span>
+                                                    {if $cell.selected}
+                                                        <span class="char-tier-rank">{$cell.points}</span>
+                                                    {/if}
+                                                </span>
+
+                                                <span class="char-tier-name">{$cell.name}</span>
+
+                                                <div class="char-tt">
+                                                    <b class="char-tt-name">{$cell.name}</b>
+                                                    {if $cell.rank}<span class="char-tt-sub">{$cell.rank}</span>{/if}
+                                                    <div class="char-tt-body">{$cell.tooltip|escape:'html'|nl2br}</div>
+                                                    <div class="char-tt-rank">
+                                                        <span>{lang('rank', 'character')}</span>
+                                                        <b>{$cell.points} / {$cell.max_rank}</b>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {/if}
+                                    </div>
+                                {/foreach}
+                            </div>
+                        </div>
+                    {/foreach}
+                </div>
+
+            {* No grid data for this era, list what the character owns *}
+            {elseif isset($talent_section.talents) && $talent_section.talents}
+                <div class="char-selected-talents">
+                    {foreach from=$talent_section.talents item=talent}
+                        <div class="char-selected-talent">
+                            <b>{$talent.name}</b>
+                            {if $talent.rank}<span>{$talent.rank}</span>{/if}
+
+                            <div class="char-tt">
+                                <b class="char-tt-name">{$talent.name}</b>
+                                {if $talent.rank}<span class="char-tt-sub">{$talent.rank}</span>{/if}
+                                <div class="char-tt-body">{$talent.tooltip|escape:'html'|nl2br}</div>
+                            </div>
+                        </div>
+                    {/foreach}
+                </div>
+            {/if}
+
+            {if $talent_section.has_glyphs}
+                <div class="char-glyphs">
+                    {if $talent_section.glyphs.hasPrime}
+                        <div class="char-glyph-group prime">
+                            <h3>{lang('prime_glyphs', 'character')}</h3>
+                            <div class="char-glyph-row">
+                                {foreach from=$talent_section.glyphs.prime item=glyph}
+                                    <div class="char-glyph{if $glyph.id} is-filled{else} is-empty{/if}">
+                                        <span class="char-glyph-icon"{if $glyph.icon} style="background-image:url('{$CI->config->item('api_item_icons')}/large/{$glyph.icon}.jpg');"{/if}></span>
+                                        {if $glyph.id}
+                                            <span class="char-glyph-name">{$glyph.name}</span>
+                                            <div class="char-tt">
+                                                <b class="char-tt-name">{$glyph.name}</b>
+                                                <span class="char-tt-sub">{lang('prime_glyphs', 'character')}</span>
+                                                <div class="char-tt-body">{$glyph.tooltip|escape:'html'|nl2br}</div>
+                                            </div>
+                                        {/if}
+                                    </div>
+                                {/foreach}
+                            </div>
+                        </div>
+                    {/if}
+
+                    <div class="char-glyph-group major">
+                        <h3>{lang('major_glyphs', 'character')}</h3>
+                        <div class="char-glyph-row">
+                            {foreach from=$talent_section.glyphs.major item=glyph}
+                                <div class="char-glyph{if $glyph.id} is-filled{else} is-empty{/if}">
+                                    <span class="char-glyph-icon"{if $glyph.icon} style="background-image:url('{$CI->config->item('api_item_icons')}/large/{$glyph.icon}.jpg');"{/if}></span>
+                                    {if $glyph.id}
+                                        <span class="char-glyph-name">{$glyph.name}</span>
+                                        <div class="char-tt">
+                                            <b class="char-tt-name">{$glyph.name}</b>
+                                            <span class="char-tt-sub">{lang('major_glyphs', 'character')}</span>
+                                            <div class="char-tt-body">{$glyph.tooltip|escape:'html'|nl2br}</div>
+                                        </div>
+                                    {/if}
+                                </div>
+                            {/foreach}
+                        </div>
+                    </div>
+
+                    <div class="char-glyph-group minor">
+                        <h3>{lang('minor_glyphs', 'character')}</h3>
+                        <div class="char-glyph-row">
+                            {foreach from=$talent_section.glyphs.minor item=glyph}
+                                <div class="char-glyph{if $glyph.id} is-filled{else} is-empty{/if}">
+                                    <span class="char-glyph-icon"{if $glyph.icon} style="background-image:url('{$CI->config->item('api_item_icons')}/large/{$glyph.icon}.jpg');"{/if}></span>
+                                    {if $glyph.id}
+                                        <span class="char-glyph-name">{$glyph.name}</span>
+                                        <div class="char-tt">
+                                            <b class="char-tt-name">{$glyph.name}</b>
+                                            <span class="char-tt-sub">{lang('minor_glyphs', 'character')}</span>
+                                            <div class="char-tt-body">{$glyph.tooltip|escape:'html'|nl2br}</div>
+                                        </div>
+                                    {/if}
+                                </div>
+                            {/foreach}
+                        </div>
+                    </div>
+                </div>
+            {/if}
+        </div>
+        <!-- Characters Talent.End -->
+        {else}
+        <!--Characters Talent.Start -->
+        <div class="row mt-5" id="talent-attributes">
+            <h2>{lang('talents', 'character')}</h2>
+            <div class="row section-body">
+                {foreach from=$talent_table key=tab_key item=tab}
+                    <div class="col-lg-4 talent-section pb-4">
+                        <div class="talent-title"><img class="rounded-circle" src="{$CI->config->item('api_item_icons')}/medium/{$tab.icon}.jpg"> {$tab.name}</div>
+                        <div class="talent-page">
+                            {assign var="total_points" value = 0}
+                            {foreach from=$tab.table key=row_key item=row}
+                                <div class="row">
+                                    {section name=col_key loop=4}
+                                        {assign var="talent" value=$row[col_key]}
+                                        {if $talent}
+                                            {assign var="total_points" value=$total_points + $talent.points}
+                                            <div class="col-3 {$col_key}" data-tip='<table class="tooltip-container"><tbody><tr><td><table><tbody><tr><td><b class="whtt-name">{$talent.name|escape:'html'}</b><div class="q0">Talent</div><div class="">{$talent.rank}</div></td></tr></tbody></table><table><tbody><tr><td><div class="q">{$talent.tooltip|escape:'html'}</div></td></tr></tbody></table></td></tr></tbody></table>'>
+                                                <div class="icon talent {if $talent.points == 0}inactive{else}{if $talent.points == $talent.max_rank}full{/if}{/if}" points="{$talent.points}/{$talent.max_rank}">
+                                                    {if $talent.arrows|default:false}
+                                                        {foreach from=$talent.arrows key=arrow_key item=arrow}
+                                                            <div {if $talent.points == $talent.max_rank}id="maxed"{/if} class="arrow {$arrow.pointing} step-{if $arrow.pointing == "up"}{$arrow.rows * 2}{elseif $arrow.pointing == "upleft" || $arrow.pointing == "upright"}1{else}0{/if}"></div>
+                                                        {/foreach}
+                                                    {/if}
+                                                    <div class="talent-icon" style="background-image: url('{$CI->config->item('api_item_icons')}/large/{strtolower($talent.icon)}.jpg');"></div>
+                                                </div>
+                                            </div>
+                                        {else}
+                                            <div class="col-3 {$col_key}"></div>
+                                        {/if}
+                                    {/section}
+                                </div>
+                            {/foreach}
+                        </div>
+                        <h6>{$total_points}</h6>
+                    </div>
+                {/foreach}
+            </div>
+        </div>
+        <!-- Characters Talent.End -->
+        {/if}
+    </div>
+    {/if}
+    <div class="tab-pane fade" id="achievements" role="tabpanel" aria-labelledby="achievements-tab">
+        <h2>Recent Achievements</h2>
+        <div class="row g-2 achievements">
+            {if $recentAchievements}
+
+                {foreach from=$recentAchievements key=key item=achievements}
+                    <div class="col-md-3">
+                        <div class="card p-3">
+                            <div class="d-flex">
+                                <div class="mx-2">
+                                    <div class="profession-icon rounded-circle" style="background-image: url('{$CI->config->item('api_item_icons')}/medium/{strtolower($achievements.IconName)}.jpg'); width: 48px; height: 48px; background-size: cover;"></div>
+                                </div>
+                                <div>
+                                    <div class="color-gold small name">{$achievements.Name}</div>
+                                    <div class="font-weight-bold">{$achievements.Description}</div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center flex-column">
+                                <div class="divider"></div>
+                                <span class="value"><i class="fa-solid fa-shield"></i> {$achievements.Points}</span>
+                                <span class="value">{$achievements.date}</span>
+                            </div>
+                        </div>
+                    </div>
+                {/foreach}
+            {/if}
+        </div>
+    </div>
+
+    {if $professions}
+    <div class="tab-pane fade" id="professions" role="tabpanel" aria-labelledby="professions-tab">
+        <!--Characters Professions.Start -->
+        <div class="row" id="professions">
+            <h2>Professions</h2>
+            <div class="row g-2">
+                {foreach from=$professions item=profession_type}
+                    {if $profession_type}
+                        {foreach from=$profession_type key=key item=profession}
+                            {if $profession}
+                                <div class="col-md-3">
+                                    <div class="card text-center p-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="mx-2">
+                                                <div class="profession-icon rounded-circle" style="background-image: url('{$CI->config->item('api_item_icons')}/large/{strtolower($profession.icon)}.jpg'); width: 48px; height: 48px; background-size: cover;"></div>
+                                            </div>
+                                            <div>
+                                                <div class="text-success small name">{$profession.name}</div>
+                                                <div class="font-weight-bold">{$profession.secondary ? 'Secondary profession' : 'Primary profession'}</div>
+                                            </div>
+                                        </div>
+                                        <div class="divider"></div>
+                                        <span class="value">{$profession.value}/{$profession.max}</span>
+                                    </div>
+                                </div>
+                            {/if}
+                        {/foreach}
+                    {/if}
+                {/foreach}
+            </div>
+            <!-- Characters Professions.End -->
+        </div>
+    </div>
+    {/if}
+
+    <div class="tab-pane fade" id="pvp" role="tabpanel" aria-labelledby="pvp-tab">
+        <!--Characters PVP.Start -->
+        <div class="row mt-5" id="attributes">
+            <h2>{lang("pvp", "character")}</h2>
+            <div class="section-body">
+                <div class="row">
+                    {if $pvp.honor !== false}
+                        <div class="col-3 mt-3">
+                            <div class="text-center">
+                                <div class="pvp-box">
+                                    <div class="pvp">
+                                        <div class="pvp-size"></div>
+                                        <div class="pvp-image {if $faction == 1}alliance{elseif $faction == 2}horde{/if}"></div>
+                                    </div>
+                                </div>
+                                <div class="pvp-text-title">{lang("honor", "character")}</div>
+                                <div class="pvp-text-body">{if isset($pvp.honor)}{$pvp.honor}{else}{lang("unknown", "character")}{/if}</div>
+                            </div>
+                        </div>
+                    {/if}
+                    {if $pvp.todayKills !== false}
+                        <div class="col-{if $pvp.honor !== false}3{else}4{/if} mt-3">
+                            <div class="text-center">
+                                <div class="pvp-box">
+                                    <div class="pvp">
+                                        <div class="pvp-size"></div>
+                                        <div class="pvp-image today-kills"></div>
+                                    </div>
+                                </div>
+                                <div class="pvp-text-title">{lang("todayKills", "character")}</div>
+                                <div class="pvp-text-body">{if isset($pvp.todayKills)}{$pvp.todayKills}{else}{lang("unknown", "character")}{/if}</div>
+                            </div>
+                        </div>
+                    {/if}
+                    {if $pvp.yesterdayKills !== false}
+                        <div class="col-{if $pvp.honor !== false}3{else}4{/if} mt-3">
+                            <div class="text-center">
+                                <div class="pvp-box">
+                                    <div class="pvp">
+                                        <div class="pvp-size"></div>
+                                        <div class="pvp-image yesterday-kills"></div>
+                                    </div>
+                                </div>
+                                <div class="pvp-text-title">{lang("yesterdayKills", "character")}</div>
+                                <div class="pvp-text-body">{if isset($pvp.yesterdayKills)}{$pvp.yesterdayKills}{else}{lang("unknown", "character")}{/if}</div>
+                            </div>
+                        </div>
+                    {/if}
+                    {if $pvp.totalKills !== false}
+                        <div class="col-{if $pvp.honor !== false}3{else}4{/if} mt-3">
+                            <div class="text-center">
+                                <div class="pvp-box">
+                                    <div class="pvp">
+                                        <div class="pvp-size"></div>
+                                        <div class="pvp-image total-kills"></div>
+                                    </div>
+                                </div>
+                                <div class="pvp-text-title">{lang("kills", "character")}</div>
+                                <div class="pvp-text-body">{if isset($pvp.totalKills)}{$pvp.totalKills}{else}{lang("unknown", "character")}{/if}</div>
+                            </div>
+                        </div>
+                    {/if}
+                </div>
+                <div class="row">
+                    {if $pvp.arena !== false}
+                        <div class="col-3 mt-3">
+                            <div class="text-center">
+                                <div class="pvp-box">
+                                    <div class="pvp">
+                                        <div class="pvp-size"></div>
+                                        <div class="pvp-image arena"></div>
+                                    </div>
+                                </div>
+                                <div class="pvp-text-title">{lang("arena", "character")}</div>
+                                <div class="pvp-text-body">{if isset($pvp.arena)}{$pvp.arena}{else}{lang("unknown", "character")}{/if}</div>
+                            </div>
+                        </div>
+                    {/if}
+
+                    {if isset($arena_teams)}
+                        {foreach from=$arena_teams key=key item=team}
+                            <div class="col-{if $pvp.arena !== false}3{else}4{/if} mt-3">
+                                <div class="text-center">
+                                    <div class="pvp-box">
+                                        <div class="pvp">
+                                            <div class="pvp-size"></div>
+                                            <div class="pvp-image arena"></div>
+                                        </div>
+                                    </div>
+                                    <div class="pvp-text-title">{if $key == 0}2v2{/if}{if $key == 1}3v3{/if}{if $key == 2}5v5{/if}</div>
+                                    <div class="pvp-text-body">{if isset($team.player.rating)}{$team.player.rating}{else}0{/if}</div>
+                                </div>
+                            </div>
+                        {/foreach}
+                    {/if}
+                </div>
+            </div>
+            <!-- Characters PVP.End -->
+        </div>
+    </div>
+
+    {if isset($collections) && ($collections.mounts || $collections.companions)}
+    <div class="tab-pane fade" id="collections" role="tabpanel" aria-labelledby="collections-tab">
+        <!--Characters Collections.Start -->
+        <div class="row mt-5 char-collections">
+            <h2>{lang('collections', 'character')}</h2>
+
+            <div class="armory_collections">
+                <div class="char-collections-nav armory_collections_nav" role="tablist">
+                    <button type="button" class="armory_collections_tab is-active" data-collection-target="mounts" role="tab" aria-selected="true">
+                        <i class="fa-solid fa-horse-head"></i> {lang('mounts', 'character')}
+                        <b>{$collections.mounts|@count}</b>
+                    </button>
+                    <button type="button" class="armory_collections_tab" data-collection-target="companions" role="tab" aria-selected="false">
+                        <i class="fa-solid fa-paw"></i> {lang('companions', 'character')}
+                        <b>{$collections.companions|@count}</b>
+                    </button>
+                </div>
+
+                <div class="armory_collections_pane is-active" id="collections-mounts" role="tabpanel">
+                    {if $collections.mounts}
+                        <div class="armory_collection_grid">
+                            {foreach from=$collections.mounts item=mount}
+                                <div class="armory_collection" title="{$mount.name|escape}">
+                                    <div class="armory_collection_thumb is-loading">
+                                        <img src="{$url}application/modules/character/images/mounts/webp/{$mount.image}" alt="{$mount.name|escape}" loading="lazy" onerror="this.style.display='none'">
+                                    </div>
+                                    <b>{$mount.name}</b>
+                                    <span>{lang('mounts', 'character')}</span>
+                                </div>
+                            {/foreach}
+                        </div>
+                    {else}
+                        <p class="char-collections-empty"><i class="fa-solid fa-horse-head"></i>{lang('mounts_empty', 'character')}</p>
+                    {/if}
+                </div>
+
+                <div class="armory_collections_pane" id="collections-companions" role="tabpanel">
+                    {if $collections.companions}
+                        <div class="armory_collection_grid">
+                            {foreach from=$collections.companions item=companion}
+                                <div class="armory_collection" title="{$companion.name|escape}">
+                                    <div class="armory_collection_thumb is-loading">
+                                        <img src="{$url}application/modules/character/images/pets/webp/{$companion.image}" alt="{$companion.name|escape}" loading="lazy" onerror="this.style.display='none'">
+                                    </div>
+                                    <b>{$companion.name}</b>
+                                    <span>{lang('companions', 'character')}</span>
+                                </div>
+                            {/foreach}
+                        </div>
+                    {else}
+                        <p class="char-collections-empty"><i class="fa-solid fa-paw"></i>{lang('companions_empty', 'character')}</p>
+                    {/if}
+                </div>
+            </div>
+        </div>
+        <!-- Characters Collections.End -->
+    </div>
+    {/if}
 </div>
-<!-- Characters Attributes.End -->
