@@ -19,11 +19,24 @@ class Item extends MX_Controller
 
         $cache = $this->cache->get("items/item_" . $realm . "_" . $id);
 
-        if ($cache !== false) {
+        // The cache also stores the string "empty" when an item could not be
+        // found, so only a real array can be used here.
+        $quality = null;
+        $itemLevel = null;
+
+        if (is_array($cache)) {
             $itemName = $cache['name'];
             $displayid = $cache['displayid'];
             $icon = str_replace(['_baseURL_', '_icon_'], [$this->config->item('api_item_icons'), ($cache['icon'] != null ? $cache['icon'] : 'inv_misc_questionmark')], '<div class="item"><a></a><img src="_baseURL_/large/_icon_.jpg" /></div>');
             $item = $cache['htmlTooltip'];
+
+            if (isset($cache['Quality'])) {
+                $quality = (int) $cache['Quality'];
+            }
+
+            if (!empty($cache['ItemLevel'])) {
+                $itemLevel = (int) $cache['ItemLevel'];
+            }
         } else {
             $itemName = lang("view_item", "item");
             $displayid = false;
@@ -31,9 +44,28 @@ class Item extends MX_Controller
             $item = $this->template->loadPage("ajax.tpl", ['module' => 'item', 'id' => $id, 'realm' => $realm, 'icon' => $icon, 'displayid' => $displayid]);
         }
 
+        $realmObj = $this->realms->realmExists((int) $realm)
+            ? $this->realms->getRealm((int) $realm)
+            : null;
+
+        $realmName = $realmObj ? $realmObj->getName() : null;
+        $expansionId = $realmObj ? (int) $realmObj->getExpansionId() : 4;
+
         $this->template->setTitle($itemName);
 
-        $content = $this->template->loadPage("item.tpl", ['module' => 'item', 'item' => $item, 'icon' => $icon, 'displayid' => $displayid]);
+        $content = $this->template->loadPage("item.tpl", [
+            'module'      => 'item',
+            'item'        => $item,
+            'icon'        => $icon,
+            'displayid'   => $displayid,
+            'itemName'    => $itemName,
+            'quality'     => $quality,
+            'itemLevel'   => $itemLevel,
+            'entry'       => (int) $id,
+            'realm'       => (int) $realm,
+            'realmName'   => $realmName,
+            'expansionId' => $expansionId
+        ]);
 
         $data3 = array(
             "module" => "default",
