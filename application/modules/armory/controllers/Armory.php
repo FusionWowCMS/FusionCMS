@@ -30,6 +30,12 @@ class Armory extends MX_Controller
     public function index()
     {
         clientLang("search_too_short", "armory");
+        clientLang("view_character_profile", "armory");
+        clientLang("dt_info", "armory");
+        clientLang("dt_info_empty", "armory");
+        clientLang("dt_no_records", "armory");
+        clientLang("dt_previous", "armory");
+        clientLang("dt_next", "armory");
 
         $this->template->setTitle(lang("search_title", "armory"));
 
@@ -43,7 +49,7 @@ class Armory extends MX_Controller
             "module" => "default", 
             "headline" => lang("search_headline", "armory"),
             "content" => $this->template->loadPage("search.tpl", $data)
-        )), "modules/armory/css/search.css", "modules/armory/js/search.js");
+        )), "modules/armory/css/search.css?v=2", "modules/armory/js/search.js?v=2");
     }
     
     public function search()

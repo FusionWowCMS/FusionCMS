@@ -13,7 +13,15 @@
  */
 
 $lang['search_title'] = "جستجو";
-$lang['search_headline'] = "جتسجو در آرموری";
+$lang['search_headline'] = "جستجو در آرموری";
+$lang['search_keyword'] = "کلیدواژه";
+$lang['search_in'] = "جستجو در";
+$lang['search_hint'] = "حداقل ۳ کاراکتر وارد کنید.";
+$lang['dt_info'] = "نمایش _START_ تا _END_ از _TOTAL_ مورد";
+$lang['dt_info_empty'] = "موردی یافت نشد";
+$lang['dt_no_records'] = "موردی یافت نشد";
+$lang['dt_previous'] = "قبلی";
+$lang['dt_next'] = "بعدی";
 $lang['search_placeholder'] = "جستجوی شخصیت ها، آیتم ها و گیلدها...";
 $lang['search_button'] = "جستجو";
 $lang['search_too_short'] = "رشته جستجو باید بیشتر از 2 کاراکتر باشد!";

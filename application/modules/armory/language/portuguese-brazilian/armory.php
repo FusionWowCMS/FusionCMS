@@ -18,6 +18,14 @@
 
 $lang['search_title'] = "Pesquisa";
 $lang['search_headline'] = "Pesquisa de Armaria";
+$lang['search_keyword'] = "Palavra-chave";
+$lang['search_in'] = "Pesquisar em";
+$lang['search_hint'] = "Digite pelo menos 3 caracteres.";
+$lang['dt_info'] = "Mostrando de _START_ até _END_ de _TOTAL_ registros";
+$lang['dt_info_empty'] = "Nenhum registro encontrado";
+$lang['dt_no_records'] = "Nenhum registro correspondente encontrado";
+$lang['dt_previous'] = "Anterior";
+$lang['dt_next'] = "Próximo";
 $lang['search_placeholder'] = "Pesquisar personagens, itens e guildas...";
 $lang['search_button'] = "Pesquisar";
 $lang['search_too_short'] = "A string de pesquisa deve ter mais de 2 caracteres!";

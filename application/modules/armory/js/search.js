@@ -47,6 +47,16 @@ var Search = {
         })
         .DataTable({
             "destroy": true,
+            "language": {
+                "info": lang("dt_info", "armory"),
+                "infoEmpty": lang("dt_info_empty", "armory"),
+                "infoFiltered": "",
+                "zeroRecords": lang("dt_no_records", "armory"),
+                "paginate": {
+                    "previous": lang("dt_previous", "armory"),
+                    "next": lang("dt_next", "armory")
+                }
+            },
             "processing": true,
             "serverSide": true,
             "searching": false,
@@ -99,6 +109,16 @@ var Search = {
         } )
         .DataTable({
             "destroy": true,
+            "language": {
+                "info": lang("dt_info", "armory"),
+                "infoEmpty": lang("dt_info_empty", "armory"),
+                "infoFiltered": "",
+                "zeroRecords": lang("dt_no_records", "armory"),
+                "paginate": {
+                    "previous": lang("dt_previous", "armory"),
+                    "next": lang("dt_next", "armory")
+                }
+            },
             "processing": true,
             "serverSide": true,
             "searching": false,
@@ -134,7 +154,7 @@ var Search = {
                 }},
                 { "data": "level" },
                 { "data": "", "render": function(data, type, row, meta) {
-                    return '<a href="'+Config.URL +'character/'+row.realm+'/'+row.guid+'" target="_blank">View</a>';
+                    return '<a href="'+Config.URL +'character/'+row.realm+'/'+row.guid+'" target="_blank" class="armory_view">'+lang("view_character_profile", "armory")+'</a>';
                 }},
             ]
         });
@@ -157,6 +177,16 @@ var Search = {
         } )
         .DataTable({
             "destroy": true,
+            "language": {
+                "info": lang("dt_info", "armory"),
+                "infoEmpty": lang("dt_info_empty", "armory"),
+                "infoFiltered": "",
+                "zeroRecords": lang("dt_no_records", "armory"),
+                "paginate": {
+                    "previous": lang("dt_previous", "armory"),
+                    "next": lang("dt_next", "armory")
+                }
+            },
             "processing": true,
             "serverSide": true,
             "searching": false,

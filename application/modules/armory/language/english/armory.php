@@ -14,6 +14,14 @@
 
  $lang['search_title'] = "Search";
  $lang['search_headline'] = "Armory search";
+ $lang['search_keyword'] = "Keyword";
+ $lang['search_in'] = "Search in";
+ $lang['search_hint'] = "Type at least 3 characters.";
+ $lang['dt_info'] = "Showing _START_ to _END_ of _TOTAL_ entries";
+ $lang['dt_info_empty'] = "No entries found";
+ $lang['dt_no_records'] = "No matching records found";
+ $lang['dt_previous'] = "Previous";
+ $lang['dt_next'] = "Next";
  $lang['search_placeholder'] = "Search characters, items and guilds...";
  $lang['search_button'] = "Search";
  $lang['search_too_short'] = "Search string must be longer than 2 characters!";

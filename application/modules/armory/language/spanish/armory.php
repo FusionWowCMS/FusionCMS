@@ -14,6 +14,14 @@
 
 $lang['search_title'] = "Buscar";
 $lang['search_headline'] = "Buscar en Armeria";
+$lang['search_keyword'] = "Palabra clave";
+$lang['search_in'] = "Buscar en";
+$lang['search_hint'] = "Escriba al menos 3 caracteres.";
+$lang['dt_info'] = "Mostrando del _START_ al _END_ de _TOTAL_ registros";
+$lang['dt_info_empty'] = "No se encontraron registros";
+$lang['dt_no_records'] = "No se encontraron registros coincidentes";
+$lang['dt_previous'] = "Anterior";
+$lang['dt_next'] = "Siguiente";
 $lang['search_placeholder'] = "Busca Personajes, Objetos y Hermandades...";
 $lang['search_button'] = "Buscar";
 $lang['search_too_short'] = "La cadena de búsqueda debe tener más de 2 caracteres.";
