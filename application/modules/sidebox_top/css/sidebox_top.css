@@ -56,6 +56,7 @@
 
 #top10_realms_menu select {
     width: 266px;
+    max-width: 100%;
     height: 42px;
     padding: 0 10px;
 }

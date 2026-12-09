@@ -1,3 +1,17 @@
+.widget-discord {
+    max-width: 100%;
+    overflow: hidden;
+}
+
 .widget-discord img {
-    width:100% !important;
+    width: 100% !important;
+    max-width: 100%;
+}
+
+/* The widget ships with a fixed 350px iframe; the sidebars are narrower. */
+.widget-discord iframe {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    border: 0;
 }

@@ -13,6 +13,8 @@
  */
 
 $lang['vote_panel'] = "Vote panel";
+$lang['vote_description'] = "Vote for us every day and earn vote points that you can spend in the store.";
+$lang['allow_popup'] = "Please allow pop-up windows from this website to be able to vote.";
 $lang['topsite'] = "Topsite";
 $lang['value'] = "Value";
 $lang['vote_now'] = "Vote now!";

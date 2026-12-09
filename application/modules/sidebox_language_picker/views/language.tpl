@@ -18,11 +18,11 @@
 	#language_picker a:first-child { border-top:none; }
 
 	#language_picker a img {
-		margin-right:10px;
+		margin-inline-end:10px;
 	}
 
 	#language_picker a:hover {
-		padding-left:20px;
+		padding-inline-start:20px;
 		opacity:1;
 	}
 

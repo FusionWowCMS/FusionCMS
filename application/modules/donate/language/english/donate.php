@@ -14,6 +14,7 @@
 
 $lang['donate_title'] = "Donate";
 $lang['donate_panel'] = "Donate panel";
+$lang['donate_description'] = "Support the server with a donation and receive donate points that you can spend in the store.";
 $lang['donate_thanks'] = "Thanks for your donation!";
 $lang['donate_error'] = "Error!";
 $lang['donate_success'] = "Thanks for supporting our server! If you don't receive your points with in 5 minutes, please contact a game master.";
