@@ -42,6 +42,8 @@ use CodeIgniter\Session\Handlers\DatabaseHandler;
 use CodeIgniter\Session\Session;
 use CodeIgniter\Config\Format as FormatConfig;
 use CodeIgniter\Typography\Typography;
+use CodeIgniter\Superglobals;
+use CodeIgniter\HTTP\SiteURIFactory;
 use App\Config\Services as AppServices;
 use App\Config\App;
 use Config\ContentSecurityPolicy as ContentSecurityPolicyConfig;
@@ -257,7 +259,7 @@ class Services extends BaseService
             $request = AppServices::incomingrequest($config);
 
             // guess at protocol if needed
-            $request->setProtocolVersion($_SERVER['SERVER_PROTOCOL'] ?? 'HTTP/1.1');
+            $request->setProtocolVersion(static::superglobals()->server('SERVER_PROTOCOL', 'HTTP/1.1'));
         }
 
         // Inject the request object into Services.
@@ -412,6 +414,13 @@ class Services extends BaseService
             return static::getSharedInstance('uri', $uri);
         }
 
+        if ($uri === null) {
+            $appConfig = config(App::class);
+            $factory   = AppServices::siteurifactory($appConfig, AppServices::get('superglobals'));
+
+            return $factory->createFromGlobals();
+        }
+
         return new URI($uri);
     }
 
@@ -445,6 +454,56 @@ class Services extends BaseService
         $request ??= AppServices::get('request');
 
         return new Negotiate($request);
+    }
+
+
+
+    /**
+     * The Factory for SiteURI.
+     *
+     * @return SiteURIFactory
+     */
+    public static function siteurifactory(
+        ?App $config = null,
+        ?Superglobals $superglobals = null,
+        bool $getShared = true,
+    ) {
+        if ($getShared) {
+            return static::getSharedInstance('siteurifactory', $config, $superglobals);
+        }
+
+        $config ??= config('App');
+        $superglobals ??= AppServices::get('superglobals');
+
+        return new SiteURIFactory($config, $superglobals);
+    }
+
+    /**
+     * Superglobals.
+     *
+     * @param array<string, mixed>|null $server
+     * @param array<string, mixed>|null $get
+     * @param array<string, mixed>|null $post
+     * @param array<string, mixed>|null $cookie
+     * @param array<string, mixed>|null $files
+     * @param array<string, mixed>|null $request
+     *
+     * @return Superglobals
+     */
+    public static function superglobals(
+        ?array $server = null,
+        ?array $get = null,
+        ?array $post = null,
+        ?array $cookie = null,
+        ?array $files = null,
+        ?array $request = null,
+        bool $getShared = true,
+    ) {
+        if ($getShared) {
+            return static::getSharedInstance('superglobals', $server, $get, $post, $cookie, $files, $request);
+        }
+
+        return new Superglobals($server, $get, $post, $cookie, $files, $request);
     }
 
 }

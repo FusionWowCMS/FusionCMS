@@ -38,6 +38,8 @@ use CodeIgniter\Router\Router;
 use CodeIgniter\Security\Security;
 use CodeIgniter\Session\Session;
 use CodeIgniter\Typography\Typography;
+use CodeIgniter\Superglobals;
+use CodeIgniter\HTTP\SiteURIFactory;
 use App\Config\App;
 use Config\Optimize;
 use App\Config\Exceptions as ConfigExceptions;
@@ -81,6 +83,8 @@ use InvalidArgumentException;
  * @method static RouteCollection            routes($getShared = true)
  * @method static Security                   security($getShared = true)
  * @method static Session                    session($getShared = true)
+ * @method static SiteURIFactory             siteurifactory(App $config = null, Superglobals $superglobals = null, $getShared = true)
+ * @method static Superglobals               superglobals(array<string, mixed> $server = null, array<string, mixed> $get = null, bool $getShared = true)
  * @method static Timer                      timer($getShared = true)
  * @method static Toolbar                    toolbar($getShared = true)
  * @method static Typography                 typography($getShared = true)
