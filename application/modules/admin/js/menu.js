@@ -61,6 +61,7 @@ var Menu = {
 		{
 			var div = document.getElementById('add_link');
 			div.style.display = 'block';
+			setTimeout(function(){ div.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 50);
 		}
 		else
 		{

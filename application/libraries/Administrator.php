@@ -200,10 +200,16 @@ class Administrator
 
                     if ($currentModule == $linkModule) {
                         $url = $currentClass . ($currentMethod != "index" ? "/" . $currentMethod : "");
+                        $linkController = $link['controller'];
 
-                        if ($url == $link['controller']) {
+                        $isActive = ($url == $linkController)
+                            || ($currentClass == $linkController)
+                            || (strpos($linkController, $currentClass . '/') === 0)
+                            || (strpos($url, $linkController . '/') === 0);
+
+                        if ($isActive) {
                             $link['active'] = true;
-                            $this->currentPage = "$module/" . $link['controller'];
+                            $this->currentPage = "$module/" . $linkController;
                             $currentPageSet = true;
                         }
                     }

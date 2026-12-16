@@ -1,13 +1,13 @@
 {if hasPermission("editSlider")}
-<div class="card">
-	<div class="card-header">{lang('slider_settings', 'admin')}</div>
-	<div class="card-body">
+<div class="acp-panel">
+	<div class="acp-panel-head">{lang('slider_settings', 'admin')}</div>
+	<div class="acp-panel-body">
 
 	<form onSubmit="Slider.saveSettings(this); return false">
-		<div class="form-group row">
-		<label class="col-sm-2 col-form-label" for="show_slider">{lang('visibility', 'admin')}</label>
-		<div class="col-sm-10">
-		<select class="form-control nui-focus border-muted-300 text-muted-600 placeholder:text-muted-300 focus:border-muted-300 focus:shadow-muted-300/50 dark:border-muted-700 dark:bg-muted-900/75 dark:text-muted-200 dark:placeholder:text-muted-600 dark:focus:border-muted-700 dark:focus:shadow-muted-800/50 peer w-full cursor-pointer appearance-none border bg-white font-sans focus:shadow-lg px-2 pe-9 h-10 py-2 text-sm leading-5 px-3 pe-6 rounded px-3" name="show_slider" id="show_slider">
+		<div class="acp-field row">
+		<label class="acp-label col-form-label" for="show_slider">{lang('visibility', 'admin')}</label>
+		<div class="acp-control">
+		<select class="form-control acp-input w-full" name="show_slider" id="show_slider">
 			<option value="home" {if $slider && $slider_home}selected{/if}>{lang('only_on_homepage', 'admin')}</option>
 			<option value="always" {if $slider && !$slider_home}selected{/if}>{lang('always', 'admin')}</option>
 			<option value="never" {if !$slider}selected{/if}>{lang('never', 'admin')}</option>
@@ -15,17 +15,17 @@
 		</div>
 		</div>
 
-		<div class="form-group row">
-		<label class="col-sm-2 col-form-label" for="slider_interval">{lang('slider_interval_seconds', 'admin')}</label>
-		<div class="col-sm-10">
-			<input class="form-control nui-focus border-muted-300 text-muted-600 placeholder:text-muted-300 dark:border-muted-700 dark:bg-muted-900/75 dark:text-muted-200 dark:placeholder:text-muted-500 dark:focus:border-muted-700 peer w-full border bg-white font-monospace transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-75 px-2 h-10 py-2 text-sm leading-5 px-3 rounded" type="text" name="slider_interval" id="slider_interval" value="{$slider_interval/1000}">
+		<div class="acp-field row">
+		<label class="acp-label col-form-label" for="slider_interval">{lang('slider_interval_seconds', 'admin')}</label>
+		<div class="acp-control">
+			<input class="form-control acp-input w-full" type="text" name="slider_interval" id="slider_interval" value="{$slider_interval/1000}">
 		</div>
 		</div>
 
-		<div class="form-group row mb-3">
-		<label class="col-sm-2 col-form-label" for="slider_style">{lang('slider_transition_style', 'admin')}</label>
-		<div class="col-sm-10">
-		<select class="form-control nui-focus border-muted-300 text-muted-600 placeholder:text-muted-300 focus:border-muted-300 focus:shadow-muted-300/50 dark:border-muted-700 dark:bg-muted-900/75 dark:text-muted-200 dark:placeholder:text-muted-600 dark:focus:border-muted-700 dark:focus:shadow-muted-800/50 peer w-full cursor-pointer appearance-none border bg-white font-sans focus:shadow-lg px-2 pe-9 h-10 py-2 text-sm leading-5 px-3 pe-6 rounded px-3" name="slider_style" id="slider_style">
+		<div class="acp-field row mb-3">
+		<label class="acp-label col-form-label" for="slider_style">{lang('slider_transition_style', 'admin')}</label>
+		<div class="acp-control">
+		<select class="form-control acp-input w-full" name="slider_style" id="slider_style">
 			<option value="" {if !$slider_style}selected{/if}>{lang('random_all', 'admin')}</option>
 			
 			<option value="1" {if $slider_style == 1}selected{/if}>{lang('transition_back_down', 'admin')}</option>
@@ -68,17 +68,17 @@
 		</div>
 		</div>
 
-		<button type="submit" class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md">{lang('save_settings', 'admin')}</button>
+		<button type="submit" class="btn btn-secondary">{lang('save_settings', 'admin')}</button>
 	</form>
 	</div>
 </div>
 {/if}
 
-<div class="card">
-	<div class="card-header">{lang('slides', 'admin')} (<div style="display:inline;" id="slider_count">{if !$slides}0{else}{count($slides)}{/if}</div>)
-	{if hasPermission("addSlider")}<a class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md pull-right" href="{$url}admin/slider/new">{lang('create_slide', 'admin')}</a>{/if}
+<div class="acp-panel">
+	<div class="acp-panel-head">{lang('slides', 'admin')} (<div style="display:inline;" id="slider_count">{if !$slides}0{else}{count($slides)}{/if}</div>)
+	{if hasPermission("addSlider")}<a class="btn btn-secondary pull-right" href="{$url}admin/slider/new">{lang('create_slide', 'admin')}</a>{/if}
 	</div>
-	<div class="card-body">
+	<div class="acp-panel-body">
 		<table class="table table-responsive-md table-hover">
 		<thead>
 			<tr>
@@ -102,11 +102,11 @@
 				<td>{$slide.header}</td>
 				<td style="text-align:center;">
 					{if hasPermission("editSlider")}
-					<a class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md" href="{$url}admin/slider/edit/{$slide.id}">{lang('edit', 'admin')}</a>
+					<a class="btn btn-secondary" href="{$url}admin/slider/edit/{$slide.id}">{lang('edit', 'admin')}</a>
 					{/if}
 					&nbsp;
 					{if hasPermission("deleteSlider")}
-					<a class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md" href="javascript:void(0)" onClick="Slider.remove({$slide.id}, this)">{lang('delete', 'admin')}</a>
+					<a class="btn btn-secondary" href="javascript:void(0)" onClick="Slider.remove({$slide.id}, this)">{lang('delete', 'admin')}</a>
 					{/if}
 				</td>
 			</tr>

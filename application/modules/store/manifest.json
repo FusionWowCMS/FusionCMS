@@ -1,8 +1,8 @@
 {
 	"name": "Item store",
 	"description": "Lets your users purchase ingame items from a web store",
-	"version": "2.0.0",
-	"date": "2023-05-30",
+	"version": "2.1.0",
+	"date": "2026-12-16",
 	"author": {
 		"name": "FusionCMS",
 		"website": "http:\/\/fusion-hub.com"

@@ -126,7 +126,7 @@
 						<div class="grid gap-8 sm:grid-cols-12">
 							<div class="col-span-12">
 								<div class="border-muted-200 dark:border-muted-700 dark:bg-muted-800 relative w-full border bg-white transition-all duration-300 rounded-md mt-10 mb-10">
-									<aside class="flex items-center justify-center py-8 mx-auto w-full max-w-md">
+									<aside class="flex items-center justify-center py-8 mx-auto w-full">
 										<section class="box big step">
 											<div class="flex flex-col py-2">
 												<img src="{$install_path}images/fusion.svg">

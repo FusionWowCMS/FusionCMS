@@ -1,27 +1,30 @@
-<section class="box big">
+<div class="acp-page-head">
+	<div>
+		<span class="acp-eyebrow"><i class="fa-duotone fa-shield-halved"></i> {lang('permissions', 'admin')}</span>
+		<h2>{lang('what_manage', 'admin')}</h2>
+	</div>
+</div>
 
-	<h2>
-		<img src="{$url}application/themes/admin/images/icons/black16x16/ic_settings.png"/>
-		{lang('what_manage', 'admin')}
-	</h2>
-
-	<span style="padding-top:22px;padding-bottom:22px;">
-		<a href="{$url}aclmanager/groups" class="big_icon_button" data-tip="{lang('groups_description', 'admin')}">
-			<img src="{$url}application/modules/admin/images/id.png" style="margin-top:-12px;">
-			{lang('groups', 'admin')}
-		</a>
-
-		<a href="{$url}aclmanager/roles" class="big_icon_button" data-tip="{lang('roles_description', 'admin')}">
-			<img src="{$url}application/modules/admin/images/eye.png" style="margin-top:-4px;">
-			{lang('roles', 'admin')}
-		</a>
-
-		<a href="{$url}aclmanager/users" class="big_icon_button" data-tip="{lang('user_permissions_description', 'admin')}">
-			<img src="{$url}application/modules/admin/images/man-user.png" style="margin-top:-14px;">
-			{lang('user_permissions', 'admin')}
-		</a>
-
-		<div class="clear"></div>
-	</span>
-
-</section>
+<div class="acp-grid acp-grid-3">
+	<a href="{$url}admin/aclmanager/groups" class="acp-module-card">
+		<div class="acp-module-head">
+			<span class="acp-module-icon"><i class="fa-duotone fa-users-gear"></i></span>
+			<h3 class="acp-module-name">{lang('groups', 'admin')}</h3>
+		</div>
+		<p class="acp-module-desc">{lang('groups_description', 'admin')}</p>
+	</a>
+	<a href="{$url}admin/aclmanager/roles" class="acp-module-card">
+		<div class="acp-module-head">
+			<span class="acp-module-icon"><i class="fa-duotone fa-id-card-clip"></i></span>
+			<h3 class="acp-module-name">{lang('roles', 'admin')}</h3>
+		</div>
+		<p class="acp-module-desc">{lang('roles_description', 'admin')}</p>
+	</a>
+	<a href="{$url}admin/aclmanager/users" class="acp-module-card">
+		<div class="acp-module-head">
+			<span class="acp-module-icon"><i class="fa-duotone fa-user-shield"></i></span>
+			<h3 class="acp-module-name">{lang('user_permissions', 'admin')}</h3>
+		</div>
+		<p class="acp-module-desc">{lang('user_permissions_description', 'admin')}</p>
+	</a>
+</div>

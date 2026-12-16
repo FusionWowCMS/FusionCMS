@@ -3,165 +3,107 @@ var Fusion_Cache = {
 	load: function()
 	{
 		var up = true;
-
 		var interval = setInterval(function()
 		{
+			var $dots = $("#loading_dots");
+			if(!$dots.length)
+			{
+				clearInterval(interval);
+				return;
+			}
 			if(up)
 			{
-				if($("#loading_dots").html() == "...")
+				if($dots.html() == "...")
 				{
-					$("#loading_dots").html("..");
-
+					$dots.html("..");
 					up = false;
 				}
 				else
 				{
-					$("#loading_dots").append(".");
+					$dots.append(".");
 				}
 			}
 			else
 			{
-				if($("#loading_dots").html() == ".")
+				if($dots.html() == ".")
 				{
-					$("#loading_dots").html("");
-					
+					$dots.html("");
 					up = true;
 				}
-				else if($("#loading_dots").html() == "..")
+				else if($dots.html() == "..")
 				{
-					$("#loading_dots").html(".");
+					$dots.html(".");
 				}
 			}
 		}, 150);
 
 		$.get(Config.URL + "admin/cachemanager/get", function(data)
 		{
-			$("#cache_data").html(data);
+			clearInterval(interval);
+			$("#cache_data").html(data).hide().fadeIn(200);
+			$('[data-bs-toggle="tooltip"]').tooltip();
 		});
-	},
-
-	progressBars: function(type)
-	{
-		switch(type)
-		{
-			case "item":
-				$("#row_item").html('<div class="progress_bar"><a style="width:0%"></a></div>');
-			break;
-
-			case "website":
-				$("#row_website").html('<div class="progress_bar"><a style="width:0%"></a></div>');
-			break;
-
-			case "theme":
-				$("#row_theme").html('<div class="progress_bar"><a style="width:0%"></a></div>');
-			break;
-
-			case "all":
-				$("#row_item").html('<div class="progress_bar"><a style="width:0%"></a></div>');
-				$("#row_website").html('<div class="progress_bar"><a style="width:0%"></a></div>');
-				$("#row_theme").html('<div class="progress_bar"><a style="width:0%"></a></div>');
-			break;
-		}
-	},
-
-	getPercent: function(part, whole)
-	{
-		console.log(part + " of " + whole);
-
-		if(!part || !whole)
-		{
-			return 0;
-		}
-		else
-		{
-			return Math.round((part / whole) * 100, 1);
-		}
 	},
 
 	clear: function(type)
 	{
-		Fusion_Cache.calculateTotal();
-		Fusion_Cache.progressBars(type);
-
 		$.get(Config.URL + "admin/cachemanager/delete/" + type, function(data)
 		{
-			switch(type)
+			if(data != "success")
 			{
-				case "item":
-					$("#row_item .progress_bar a").animate({width:"100%"}, 200, function()
-					{
-						$("#row_item").html("0 files (0 B)");
-					});
-				break;
-
-				case "website":
-					$("#row_website .progress_bar a").animate({width:"100%"}, 200, function()
-					{
-						$("#row_website").html("0 files (0 B)");
-					});
-				break;
-
-				case "theme":
-					$("#row_theme .progress_bar a").animate({width:"100%"}, 200, function()
-					{
-						$("#row_theme").html("0 files (0 B)");
-					});
-				break;
-
-				case "all":
-					$("#row_website .progress_bar a").animate({width:"100%"}, 200, function()
-					{
-						$("#row_website").html("0 files (0 B)");
-					});
-
-					$("#row_theme .progress_bar a").animate({width:"100%"}, 200, function()
-					{
-						$("#row_theme").html("0 files (0 B)");
-					});
-
-					$("#row_item .progress_bar a").animate({width:"100%"}, 200, function()
-					{
-						$("#row_item").html("0 files (0 B)");
-					});
-				break;
+				return;
 			}
 
-			setTimeout(Fusion_Cache.calculateTotal, 300);
+			var targets = (type == "all") ? ["item", "website", "theme"] : [type];
+
+			$.each(targets, function(i, target)
+			{
+				var $cell = $("#row_" + target);
+				if($cell.length)
+				{
+					$cell.html("0 files (0 B)");
+				}
+			});
+
+			Fusion_Cache.calculateTotal();
+
+			if(typeof Swal !== "undefined")
+			{
+				Swal.fire({
+					icon: "success",
+					title: "Cache cleared!",
+					timer: 1200,
+					showConfirmButton: false
+				});
+			}
 		});
 	},
 
 	calculateTotal: function()
 	{
-		var itemHTML = $("#row_item").html().replace(")", "").split(" files (");
+		var totalFiles = 0;
+		var totalBytes = 0;
 
-		var item = {
-			files: parseInt(itemHTML[0]),
-			size: Fusion_Cache.toBytes(itemHTML[1])
-		};
+		$.each(["item", "website", "theme"], function(i, type)
+		{
+			var $cell = $("#row_" + type);
+			if(!$cell.length)
+			{
+				return;
+			}
+			var html = $cell.text().replace(")", "").split(" files (");
+			var files = parseInt(html[0]) || 0;
+			var size = Fusion_Cache.toBytes(html[1] || "0 B") || 0;
+			totalFiles += files;
+			totalBytes += size;
+		});
 
-		var websiteHTML = $("#row_website").html().replace(")", "").split(" files (");
-
-		var website = {
-			files: parseInt(websiteHTML[0]),
-			size: Fusion_Cache.toBytes(websiteHTML[1])
-		};
-
-		var themeHTML = $("#row_theme").html().replace(")", "").split(" files (");
-
-		var theme = {
-			files: parseInt(themeHTML[0]),
-			size: Fusion_Cache.toBytes(themeHTML[1])
-		};
-
-		var totalFiles = website.files + item.files + theme.files,
-			totalSize = Fusion_Cache.formatSize(parseInt(website.size + item.size + theme.size));
-
-		$("#row_total").html("<b>" + totalFiles + " files (" + totalSize + ")</b>")
-
+		$("#row_total").html("<b>" + totalFiles + " files (" + Fusion_Cache.formatSize(parseInt(totalBytes)) + ")</b>");
 	},
 
 	toBytes: function(string)
 	{
+		string = (string || "0 B").trim();
 		if(/ B$/.test(string))
 		{
 			return parseInt(string.replace(" B", ""));
@@ -178,6 +120,7 @@ var Fusion_Cache = {
 		{
 			return parseInt(string.replace(" GB", "")) * 1024 * 1024 * 1024;
 		}
+		return 0;
 	},
 
 	formatSize: function(size)

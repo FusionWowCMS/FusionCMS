@@ -69,6 +69,7 @@ class Admin extends MX_Controller
             'realm_status' => $this->config->item('disable_realm_status'),
             'latestVersion' => $this->getLatestVersion(),
             'isOldTheme' => empty($this->template->theme_data['min_required_version']),
+            'extras' => $this->getDashboardExtras(),
         ];
 
         $data['benchmark'] = $benchmark->stop('admin_execution')->getElapsedTime('admin_execution')  * 1000 . ' ms';
@@ -79,6 +80,75 @@ class Admin extends MX_Controller
         $content = $this->administrator->box(lang('admin_dashboard', 'admin'), $output);
 
         $this->administrator->view($content, false);
+    }
+
+    private function getDashboardExtras()
+    {
+        $this->administrator->loadModules();
+        $modules = $this->administrator->getModules();
+
+        $extras = [
+            'articles' => [],
+            'logs' => [],
+            'modules' => [
+                'tickets' => !empty($modules['tickets']['enabled']),
+                'cash_withdraw' => !empty($modules['cash_withdraw']['enabled']),
+            ],
+            'counts' => [
+                'articles' => 0,
+                'comments' => 0,
+                'pending_accounts' => 0,
+                'withdrawals' => 0,
+                'tickets' => 0,
+            ],
+        ];
+
+        try {
+            $query = $this->db->query("SELECT id, timestamp, author_id, comments, headline FROM articles ORDER BY id DESC LIMIT 5");
+            foreach ($query->getResultArray() as $row) {
+                $headline = $row['headline'];
+                $decoded = json_decode($headline, true);
+                if (is_array($decoded)) {
+                    $row['headline_text'] = is_string(langColumn($headline)) ? langColumn($headline) : '';
+                } else {
+                    $row['headline_text'] = $headline;
+                }
+                $row['author'] = $this->user->getNickname($row['author_id']);
+                $extras['articles'][] = $row;
+            }
+        } catch (\Throwable $e) {}
+
+        try {
+            $query = $this->db->query("SELECT module, user_id, event, message, status, ip, time FROM logs ORDER BY id DESC LIMIT 6");
+            foreach ($query->getResultArray() as $row) {
+                $row['user'] = $this->user->getNickname($row['user_id']);
+                $extras['logs'][] = $row;
+            }
+        } catch (\Throwable $e) {}
+
+        $countQueries = [
+            'articles' => "SELECT COUNT(*) AS c FROM articles",
+            'comments' => "SELECT COUNT(*) AS c FROM comments",
+            'pending_accounts' => "SELECT COUNT(*) AS c FROM pending_accounts",
+        ];
+
+        if ($extras['modules']['cash_withdraw']) {
+            $countQueries['withdrawals'] = "SELECT COUNT(*) AS c FROM cash_withdrawal WHERE status = 0";
+        }
+
+        if ($extras['modules']['tickets']) {
+            $countQueries['tickets'] = "SELECT COUNT(*) AS c FROM tickets WHERE status IN (1, 2, 4)";
+        }
+
+        foreach ($countQueries as $key => $sql) {
+            try {
+                $query = $this->db->query($sql);
+                $row = $query->getResultArray();
+                $extras['counts'][$key] = isset($row[0]['c']) ? (int) $row[0]['c'] : 0;
+            } catch (\Throwable $e) {}
+        }
+
+        return $extras;
     }
 
     private function getUnique()

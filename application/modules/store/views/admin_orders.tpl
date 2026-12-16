@@ -1,8 +1,8 @@
-<div class="card">
-	<div class="card-header">
+<div class="acp-panel">
+	<div class="acp-panel-head">
 		{lang('failed_orders_week', 'store')}
 	</div>
-	<div class="card-body">
+	<div class="acp-panel-body">
 	<span>
 		{lang('failed_orders_desc', 'store')}
 	</span>
@@ -29,7 +29,7 @@
 
 						{if hasPermission("canRefundOrders")}
 							<td style="text-align:right;">
-								<a class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md" href="javascript:void(0)" onClick="Orders.refund({$failed_log.id}, this)">{lang('refund', 'store')}</a>
+								<a class="btn btn-secondary" href="javascript:void(0)" onClick="Orders.refund({$failed_log.id}, this)">{lang('refund', 'store')}</a>
 							</td>
 						{/if}
 					</tr>
@@ -39,13 +39,13 @@
 	</div>
 </div>
 
-<div class="card">
-	<div class="card-header">
+<div class="acp-panel">
+	<div class="acp-panel-head">
 		{lang('last_successful_orders', 'store')}
 	</div>
-	<div class="card-body">
+	<div class="acp-panel-body">
 		<form class="input-group mb-3" onSubmit="Orders.search('successful'); return false">
-			<input class="form-control nui-focus border-muted-300 text-muted-600 placeholder:text-muted-300 dark:border-muted-700 dark:bg-muted-900/75 dark:text-muted-200 dark:placeholder:text-muted-500 dark:focus:border-muted-700 peer w-full border bg-white font-monospace transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-75 px-2 h-10 py-2 text-sm leading-5 px-3 rounded" type="text" name="search_successful" id="search_successful" placeholder="{lang('search_by_username', 'store')}" style="width:90%;margin-right:5px;"/>
+			<input class="form-control acp-input w-full" type="text" name="search_successful" id="search_successful" placeholder="{lang('search_by_username', 'store')}" style="width:90%;margin-right:5px;"/>
 
 			<button type="submit" class="btn btn-primary">{lang('search', 'store')}</button>
 		</form>

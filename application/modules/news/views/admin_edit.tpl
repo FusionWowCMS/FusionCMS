@@ -1,15 +1,15 @@
-<div class="card">
-    <div class="card-header">
-        {lang('edit_article', 'news')} <a class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md pull-right" href="{$url}news/admin">{lang('back', 'news')}</a>
+<div class="acp-panel">
+    <div class="acp-panel-head">
+        {lang('edit_article', 'news')} <a class="btn btn-secondary pull-right" href="{$url}news/admin">{lang('back', 'news')}</a>
     </div>
 
-    <div class="card-body">
+    <div class="acp-panel-body">
         <div class="row">
             <div class="tabs">
                 <ul class="nav nav-tabs mb-2">
                     {foreach from=$languages item=language key=flag}
                         <li class="nav-item mx-1">
-                            <a class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-xl {if $language@iteration == 1}active{/if}" href="#article_{$flag}" data-bs-target="#article_{$flag}" data-bs-toggle="tab"><img class="align-baseline mx-1" src="{$url}application/images/flags/{$flag}.png" alt="{$language}"> {$language}</a>
+                            <a class="btn btn-secondary" href="#article_{$flag}" data-bs-target="#article_{$flag}" data-bs-toggle="tab"><img class="align-baseline mx-1" src="{$url}application/images/flags/{$flag}.png" alt="{$language}"> {$language}</a>
                         </li>
                     {/foreach}
                 </ul>
@@ -17,17 +17,17 @@
                     {foreach from=$languages item=language key=flag}
                         <div class="tab-pane {if $language@iteration == 1}active{/if}" id="article_{$flag}">
                             <form role="form" onSubmit="News.send(); return false">
-                                <div class="form-group row mb-3">
-                                    <label class="col-sm-2 col-form-label" for="headline_{$flag}">{lang('headline', 'news')}</label>
-                                    <div class="col-sm-10">
-                                        <input class="form-control nui-focus border-muted-300 text-muted-600 placeholder:text-muted-300 dark:border-muted-700 dark:bg-muted-900/75 dark:text-muted-200 dark:placeholder:text-muted-500 dark:focus:border-muted-700 peer w-full border bg-white font-monospace transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-75 px-2 h-10 py-2 text-sm leading-5 px-3 rounded" id="headline_{$flag}" __headline__="{$language}" value="{if isset($article.headline[$language])}{$article.headline[$language]}{/if}">
+                                <div class="acp-field row mb-3">
+                                    <label class="acp-label col-form-label" for="headline_{$flag}">{lang('headline', 'news')}</label>
+                                    <div class="acp-control">
+                                        <input class="form-control acp-input w-full" id="headline_{$flag}" __headline__="{$language}" value="{if isset($article.headline[$language])}{$article.headline[$language]}{/if}">
                                     </div>
                                 </div>
                             </form>
-                            <div class="form-group row mb-3">
-                                <label class="col-sm-2 col-form-label" for="description_{$flag}">{lang('content', 'news')}</label>
-                                <div class="col-sm-10">
-                                    <textarea name="description_{$flag}" class="tinymce_{$flag} form-control max-h-52 nui-focus border-muted-300 placeholder:text-muted-300 focus:border-muted-300 focus:shadow-muted-300/50 dark:border-muted-700 dark:bg-muted-900/75 dark:text-muted-200 dark:placeholder:text-muted-500 dark:focus:border-muted-700 dark:focus:shadow-muted-800/50 peer w-full border bg-white font-monospace transition-all duration-300 focus:shadow-lg disabled:cursor-not-allowed disabled:opacity-75 min-h-[2.5rem] text-sm leading-[1.6] rounded-xl resize-none p-2" id="description_{$flag}" __content__="{$language}" cols="30" rows="10">{if isset($article.content[$language])}{$article.content[$language]}{/if}</textarea>
+                            <div class="acp-field row mb-3">
+                                <label class="acp-label col-form-label" for="description_{$flag}">{lang('content', 'news')}</label>
+                                <div class="acp-control">
+                                    <textarea name="description_{$flag}" class="tinymce_{$flag} form-control acp-input" id="description_{$flag}" __content__="{$language}" cols="30" rows="10">{if isset($article.content[$language])}{$article.content[$language]}{/if}</textarea>
                                 </div>
                             </div>
                         </div>
@@ -37,9 +37,9 @@
         </div>
 
         <form role="form" onSubmit="News.send(this, {$article.id}); return false">
-            <div class="form-group row mb-3">
-                <label class="col-sm-2 col-form-label" for="headline">{lang('article_settings', 'news')}</label>
-                <div class="col-sm-10">
+            <div class="acp-field row mb-3">
+                <label class="acp-label col-form-label" for="headline">{lang('article_settings', 'news')}</label>
+                <div class="acp-control">
                     <label for="comments" class="flex cursor-pointer items-center">
 						<span class="relative block">
 							<input type="checkbox" id="comments" class="peer absolute z-0 h-full w-full cursor-pointer opacity-0" {if $article.comments != -1}checked="yes"{/if} value="1"><span class="border-muted-300 dark:border-muted-600 dark:bg-muted-700 absolute start-0.5 top-1/2 z-10 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full border bg-white shadow transition focus:w-6 peer-checked:-translate-y-1/2 peer-checked:translate-x-full rtl:peer-checked:-translate-x-full"></span><span class="bg-muted-300 peer-focus:outline-muted-300 dark:bg-muted-600 dark:peer-focus:outline-muted-600 block h-6 w-11 rounded-full shadow-inner outline-1 outline-transparent transition-all duration-300 peer-focus:outline-dashed peer-focus:outline-offset-2 peer-focus:ring-0 peer-checked:bg-primary-400"></span>
@@ -55,10 +55,10 @@
         </form>
 
         <form role="form" onSubmit="News.send(this, {$article.id}); return false" enctype="multipart/form-data">
-            <div class="form-group row mb-3">
-                <label class="col-sm-2 col-form-label">{lang('thumbnail_type', 'news')}</label>
-                <div class="col-sm-10">
-                    <select class="form-control nui-focus border-muted-300 text-muted-600 placeholder:text-muted-300 dark:border-muted-700 dark:bg-muted-900/75 dark:text-muted-200 dark:placeholder:text-muted-500 dark:focus:border-muted-700 peer w-full border bg-white font-monospace transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-75 px-2 h-10 py-2 text-sm leading-5 px-3 rounded"
+            <div class="acp-field row mb-3">
+                <label class="acp-label col-form-label">{lang('thumbnail_type', 'news')}</label>
+                <div class="acp-control">
+                    <select class="form-control acp-input w-full"
                             id="type" onChange="News.changeType(this)">
                         <option value="0">{lang('none', 'news')}</option>
                         <option value="1" {if $article.type == 1}selected{/if}>{lang('image', 'news')}</option>
@@ -68,18 +68,18 @@
             </div>
 
             <div id="video" {if $article.type == 2}style="display:block" {else}style="display:none;"{/if}>
-                <div class="form-group row mb-3">
-                    <label class="col-sm-2 col-form-label" for="type_video">{lang('video_url', 'news')}</label>
-                    <div class="col-sm-10">
-                        <input class="form-control nui-focus border-muted-300 text-muted-600 placeholder:text-muted-300 dark:border-muted-700 dark:bg-muted-900/75 dark:text-muted-200 dark:placeholder:text-muted-500 dark:focus:border-muted-700 peer w-full border bg-white font-monospace transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-75 px-2 h-10 py-2 text-sm leading-5 px-3 rounded" type="text" id="type_video" name="type_video" value="{$article.type_content}">
+                <div class="acp-field row mb-3">
+                    <label class="acp-label col-form-label" for="type_video">{lang('video_url', 'news')}</label>
+                    <div class="acp-control">
+                        <input class="form-control acp-input w-full" type="text" id="type_video" name="type_video" value="{$article.type_content}">
                     </div>
                 </div>
             </div>
 
             <div id="image" {if $article.type == 1}style="display:block" {else}style="display:none;"{/if}>
-                <div class="form-group row mb-3">
-                    <label class="col-sm-2 col-form-label" for="type_image">{lang('thumbnails', 'news')}</label>
-                    <div class="col-sm-10">
+                <div class="acp-field row mb-3">
+                    <label class="acp-label col-form-label" for="type_image">{lang('thumbnails', 'news')}</label>
+                    <div class="acp-control">
                         <div class="row" data-type="imagesloader" data-modifyimagetext="{lang('modify_image', 'news')}">
 
                             <!-- Progress bar -->
@@ -113,7 +113,7 @@
 
                             <!-- Popover operations -->
                             <div data-type="popover-model" style="display:none">
-                                <div data-type="popover" class="ms-3 me-3 " style="min-width:150px;">
+                                <div data-type="popover" class="ms-3 me-3" style="min-width:150px;">
                                     <div class="row">
                                         <div class="col p-0">
                                             <button data-operation="main" class="btn btn-block btn-success btn-sm rounded-pill" type="button">
@@ -145,7 +145,7 @@
                 <div id="image_preview"></div>
             </div>
 
-            <button type="submit" class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md">{lang('submit_article', 'news')}</button>
+            <button type="submit" class="btn btn-secondary">{lang('submit_article', 'news')}</button>
         </form>
     </div>
 </div>

@@ -157,7 +157,7 @@
 						<div class="grid gap-8 sm:grid-cols-12">
 							<div class="col-span-12">
 								<div class="border-muted-200 dark:border-muted-700 dark:bg-muted-800 relative w-full border bg-white transition-all duration-300 rounded-md mt-10 mb-10">
-									<aside class="flex items-center justify-center py-8 mx-auto w-full max-w-md">
+									<aside class="flex items-center justify-center py-8 mx-auto w-full">
 										<section class="box big step">
 											<div class="flex flex-col py-2">
 												<img src="{$base_url}{$install_path}images/fusion.svg">
@@ -323,7 +323,7 @@
 										</section>
 
 										<section class="box big step" style="display:none;">
-											<form id="form-general-settings" class="mx-auto min-w-lg max-w-lg space-y-12 py-8">
+											<form id="form-general-settings" class="mx-auto min-w-lg space-y-12 py-8">
 												<fieldset class="relative">
 													<div class="mb-6"><p class="font-heading text-base font-medium leading-none text-white">[[general_settings]]</p><p class="font-sans text-xs font-normal leading-normal text-muted-400">[[general_detail]]</p></div>
 													<div class="grid grid-cols-12 gap-4">
@@ -477,7 +477,7 @@
 										<section class="box big step" data-validation="database" style="display:none;">
 											<h3 class="font-heading text-xl font-light leading-tight text-muted-800 dark:text-white">[[database_settings]]</h3>
 
-											<form class="mx-auto min-w-lg max-w-lg space-y-12 py-8">
+											<form class="mx-auto min-w-lg space-y-12 py-8">
 												<fieldset class="relative">
 													<div class="mb-6"><p class="font-heading text-base font-medium leading-none text-white">[[website_database]]</p><p class="font-sans text-xs font-normal leading-normal text-muted-400">[[website_database_detail]]</p></div>
 													<div class="grid grid-cols-12 gap-4">
@@ -669,7 +669,7 @@
 											<div id="realm_field"></div>
 
 											<div id="loader" style="display:none;">
-												<form class="mx-auto min-w-lg max-w-lg space-y-12 py-8">
+												<form class="mx-auto min-w-lg space-y-12 py-8">
 													<fieldset class="relative">
 														<div class="mb-6"><p class="font-heading text-base font-medium leading-none text-white">[[emulator]]</p><p class="font-sans text-xs font-normal leading-normal text-muted-400">[[emulator_detail]]</p></div>
 														<div class="grid grid-cols-12 gap-4">

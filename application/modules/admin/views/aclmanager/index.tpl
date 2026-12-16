@@ -1,25 +1,30 @@
-<div class="card">
-    <div class="card-header">
-        {lang('what_manage', 'admin')}
-    </div>
+<div class="acp-page-head">
+	<div>
+		<span class="acp-eyebrow"><i class="fa-duotone fa-shield-halved"></i> {lang('permissions', 'admin')}</span>
+		<h2>{lang('what_manage', 'admin')}</h2>
+	</div>
+</div>
 
-    <div class="card-body">
-        <div class="row">
-            <div class="col-lg-6 col-xl-6">
-                <a href="{$url}admin/aclmanager/groups">
-                    <section class="card mt-4">
-                        <header class="card-header bg-white">
-                            <div class="card-header-icon bg-primary">
-                                <img src="{$url}application/modules/admin/images/id.png" style="margin-top:-12px;">
-                            </div>
-                        </header>
-                        <div class="card-body">
-                            <h3 class="mt-0 font-weight-semibold mt-0 text-center">{lang('groups', 'admin')}</h3>
-                            <p class="text-center">{lang('groups_description', 'admin')}</p>
-                        </div>
-                    </section>
-                </a>
-            </div>
-        </div>
-    </div>
+<div class="acp-grid acp-grid-3">
+	<a href="{$url}admin/aclmanager/groups" class="acp-module-card">
+		<div class="acp-module-head">
+			<span class="acp-module-icon"><i class="fa-duotone fa-users-gear"></i></span>
+			<h3 class="acp-module-name">{lang('groups', 'admin')}</h3>
+		</div>
+		<p class="acp-module-desc">{lang('groups_description', 'admin')}</p>
+	</a>
+	<a href="{$url}admin/aclmanager/users" class="acp-module-card">
+		<div class="acp-module-head">
+			<span class="acp-module-icon"><i class="fa-duotone fa-user-shield"></i></span>
+			<h3 class="acp-module-name">{lang('user_permissions', 'admin')}</h3>
+		</div>
+		<p class="acp-module-desc">{lang('user_permissions_description', 'admin')}</p>
+	</a>
+	<a href="{$url}admin/aclmanager/roles" class="acp-module-card">
+		<div class="acp-module-head">
+			<span class="acp-module-icon"><i class="fa-duotone fa-id-card-clip"></i></span>
+			<h3 class="acp-module-name">{lang('roles', 'admin')}</h3>
+		</div>
+		<p class="acp-module-desc">{lang('roles_description', 'admin')}</p>
+	</a>
 </div>

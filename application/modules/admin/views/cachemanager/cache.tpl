@@ -1,3 +1,32 @@
+<div class="acp-page-head">
+	<div>
+		<span class="acp-eyebrow"><i class="fa-duotone fa-database"></i> {lang('admin_manage_cache', 'admin')}</span>
+		<h2>{lang('admin_manage_cache', 'admin')}</h2>
+		<p>{lang('cache_description', 'admin')}</p>
+	</div>
+	{if hasPermission("emptyCache")}
+	<div class="acp-toolbar">
+		<button type="button" class="btn btn-secondary" onClick="Fusion_Cache.clear('item')"><i class="fa-duotone fa-box"></i> {lang('clear_item_cache', 'admin')}</button>
+		<button type="button" class="btn btn-secondary" onClick="Fusion_Cache.clear('website')"><i class="fa-duotone fa-globe"></i> {lang('clear_website_cache', 'admin')}</button>
+		<button type="button" class="btn btn-secondary" onClick="Fusion_Cache.clear('theme')"><i class="fa-duotone fa-brush"></i> {lang('clear_theme_cache', 'admin')}</button>
+		<button type="button" class="btn btn-primary" onClick="Fusion_Cache.clear('all')"><i class="fa-duotone fa-trash-can"></i> {lang('clear_all_cache', 'admin')}</button>
+	</div>
+	{/if}
+</div>
+
+<section class="acp-panel acp-cache-panel">
+	<div class="acp-panel-head">
+		<h3 class="acp-panel-title"><i class="fa-duotone fa-boxes-stacked"></i> {lang('cache', 'admin')}</h3>
+		<span class="acp-badge acp-badge-primary"><i class="fa-duotone fa-bolt"></i> Live</span>
+	</div>
+	<div id="cache_data" class="acp-cache-data">
+		<div class="acp-cache-loading">
+			<i class="fa-duotone fa-spinner fa-spin fa-2x"></i>
+			<span>{lang('loading_cache', 'admin')}<span id="loading_dots">...</span></span>
+		</div>
+	</div>
+</section>
+
 <script type="text/javascript">
 	$(document).ready(function()
 	{
@@ -15,25 +44,3 @@
 		checkIfLoaded();
 	});
 </script>
-
-<section class="card">
-	<header class="card-header">{lang('cache', 'admin')}</header>
-	<div class="card-body">
-	<span>
-		{lang('cache_description', 'admin')}
-	</span>
-
-	<span id="cache_data">
-		<li>{lang('loading_cache', 'admin')}<span style="padding:0px;display:inline;" id="loading_dots">...</span></li>
-	</span>
-
-	{if hasPermission("emptyCache")}
-		<span>
-			<a class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md" href="javascript:void(0)" onClick="Fusion_Cache.clear('item')">{lang('clear_item_cache', 'admin')}</a>&nbsp;
-			<a class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md" href="javascript:void(0)" onClick="Fusion_Cache.clear('website')">{lang('clear_website_cache', 'admin')}</a>&nbsp;
-			<a class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md" href="javascript:void(0)" onClick="Fusion_Cache.clear('theme')">{lang('clear_theme_cache', 'admin')}</a>&nbsp;
-			<a class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md" href="javascript:void(0)" onClick="Fusion_Cache.clear('all')">{lang('clear_all_cache', 'admin')}</a>
-		</span>
-	{/if}
-	</div>
-</section>

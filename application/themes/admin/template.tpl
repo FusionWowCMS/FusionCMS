@@ -46,8 +46,8 @@
 		<link rel="stylesheet" href="{if $cdn_link != false}{$cdn_link}{else}{$url}{/if}application/themes/admin/assets/vendor/imagesloader/jquery.imagesloader.css">
 		<link rel="stylesheet" href="{if $cdn_link != false}{$cdn_link}{else}{$url}{/if}application/themes/admin/assets/vendor/dropzone/basic.css">
 		<link rel="stylesheet" href="{if $cdn_link != false}{$cdn_link}{else}{$url}{/if}application/themes/admin/assets/vendor/dropzone/dropzone.css">
-		<link rel="stylesheet" href="{if $cdn_link != false}{$cdn_link}{else}{$url}{/if}application/themes/admin/assets/css/theme.css">
-		<link rel="stylesheet" href="{if $cdn_link != false}{$cdn_link}{else}{$url}{/if}application/themes/admin/assets/css/custom.css">
+		<link rel="stylesheet" href="{if $cdn_link != false}{$cdn_link}{else}{$url}{/if}application/themes/admin/assets/css/theme.css?v=2">
+		<link rel="stylesheet" href="{if $cdn_link != false}{$cdn_link}{else}{$url}{/if}application/themes/admin/assets/css/custom.css?v=2">
 		<link rel="stylesheet" href="{if $cdn_link != false}{$cdn_link}{else}{$url}{/if}node_modules/fontawesome-iconpicker/dist/css/fontawesome-iconpicker.min.css">
 		{if $isRTL}<link rel="stylesheet" href="{if $cdn_link != false}{$cdn_link}{else}{$url}{/if}application/themes/admin/assets/css/rtl.css">{/if}
 		{if $extra_css}<link rel="stylesheet" href="{$url}application/{$extra_css}" type="text/css">{/if}
@@ -153,11 +153,11 @@
 
     <link rel="stylesheet" href="{if $cdn_link != false}{$cdn_link}{else}{$url}{/if}application/themes/admin/assets/css/layouts/layout.css">
 	</head>
-    <body class="" {if $isRTL}dir="rtl"{/if}>
-        <div class="bg-muted-100 dark:bg-muted-900 pb-20">
-			<div class="dark:bg-muted-800 border-muted-200 dark:border-muted-700 fixed {if $isRTL}right-0{else}left-0{/if} top-0 z-[60] flex h-full flex-col border-r bg-white transition-all duration-300 w-[280px] lg:translate-x-0" __sidebar__>
+    <body class="acp-body" {if $isRTL}dir="rtl"{/if}>
+        <div class="acp-shell bg-muted-100 dark:bg-muted-900 pb-20">
+			<div class="acp-sidebar dark:bg-muted-800 border-muted-200 dark:border-muted-700 fixed {if $isRTL}right-0{else}left-0{/if} top-0 z-[60] flex h-full flex-col border-r bg-white transition-all duration-300 w-[280px] lg:translate-x-0" __sidebar__>
 				<div class="flex h-16 w-full items-center justify-between px-6">
-					<img src="{$url}application/themes/admin/assets/images/fusion.svg" class="fusion-logo mt-4"/>
+					<img src="{$url}application/themes/admin/assets/images/fusion.svg" class="fusion-logo mt-4 acp-logo"/>
 					<button type="button" class="nui-mask nui-mask-blob hover:bg-muted-200 dark:hover:bg-muted-800 text-muted-700 dark:text-muted-400 flex h-10 w-10 cursor-pointer items-center justify-center transition-colors duration-300 lg:hidden" __sidebartogglermobile__>
 						<svg data-v-cd102a71="" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="icon h-5 w-5" width="1em" height="1em" viewBox="0 0 24 24">
 							<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m7 7l-7-7l7-7"></path>
@@ -272,13 +272,13 @@
 				</div>
 			</div>
 
-            <div class="bg-muted-100 dark:bg-muted-900 relative min-h-screen w-full overflow-x-hidden px-4 transition-all duration-300 xl:px-10 xl:max-w-[calc(100%_-_280px)] xl:ms-[280px]" __mainbar__>
+            <div class="acp-mainbar bg-muted-100 dark:bg-muted-900 relative min-h-screen w-full overflow-x-hidden px-4 transition-all duration-300 xl:px-10 xl:max-w-[calc(100%_-_280px)] xl:ms-[280px]" __mainbar__>
                 <div class="mx-auto w-full max-w-7xl">
-                    <div class="relative z-50 mb-5 flex h-16 items-center gap-2">
+                    <div class="acp-topbar relative z-50 mb-5 flex h-16 items-center gap-2">
                         <button type="button" class="flex h-10 w-10 items-center justify-center -ms-3" __sidebartoggler__>
                             <div class="scale-90 relative h-5 w-5"><span class="-rotate-45 rtl:rotate-45 max-w-[75%] top-1 bg-primary-500 absolute block h-0.5 w-full transition-all duration-300"></span><span class="opacity-0 translate-x-4 bg-primary-500 absolute top-1/2 block h-0.5 w-full max-w-[50%] transition-all duration-300"></span><span class="rotate-45 rtl:-rotate-45 max-w-[75%] bottom-1 bg-primary-500 absolute block h-0.5 w-full transition-all duration-300"></span></div>
                         </button>
-                        <h1 class="font-heading text-2xl font-light leading-normal text-muted-800 dark:text-white md:block">
+                        <h1 class="acp-page-title font-heading text-2xl font-light leading-normal text-muted-800 dark:text-white md:block">
                             {$headline}
                         </h1>
                         <div class="ms-auto"></div>
@@ -302,39 +302,20 @@
 							   document.documentElement.classList.remove("dark"),document.documentElement.classList.add("light"),window.localStorage.setItem("mode","light"),Theme.moon.removeClass("-translate-y-1/2").addClass("translate-y-[-150%]").removeClass("opacity-100").addClass("opacity-0"),Theme.sun.removeClass("translate-y-[-150%]").addClass("-translate-y-1/2").removeClass("opacity-0"),theme="light"},Dark:function(){
 							   document.documentElement.classList.remove("light"),document.documentElement.classList.add("dark"),window.localStorage.setItem("mode","dark"),Theme.moon.addClass("-translate-y-1/2").removeClass("translate-y-[-150%]").addClass("opacity-100").removeClass("opacity-0"),Theme.sun.addClass("translate-y-[-150%]").removeClass("-translate-y-1/2").addClass("opacity-0"),theme="dark"}};"dark"==theme?Theme.Dark():Theme.Light();
 							</script>
-                            <div class="group inline-flex items-center justify-center text-right">
-                                <div data-headlessui-state class="relative h-9 w-9 text-left">
-									<a href="#" data-bs-toggle="dropdown">
-										<button class="border-muted-200 hover:ring-muted-200 dark:hover:ring-muted-700 dark:border-muted-700 dark:bg-muted-800 dark:ring-offset-muted-900 flex h-9 w-9 items-center justify-center rounded-full border ring-1 ring-transparent transition-all duration-300 hover:ring-offset-4">
-											<div class="relative inline-flex h-9 w-9 items-center justify-center rounded-full"><img class="h-7 w-7 rounded-full" src="{$url}application/images/flags2/{$abbreviationLanguage}.svg" alt="flag icon"></div>
-										</button>
-									</a>
-									<div role="menu" tabindex="0" data-headlessui-state="open" class="dropdown-menu divide-muted-100 border-muted-200 dark:divide-muted-700 dark:border-muted-700 dark:bg-muted-800 absolute end-0 mt-2 w-64 origin-top-right divide-y rounded-md shadow-lg" id="language_picker">
-										<div class="border-muted-200 dark:border-muted-700 dark:bg-muted-800 border fixed top-0 z-[100] w-96 end-0">
-											<div class="flex h-16 w-full items-center justify-between px-10">
-												<h2 class="font-heading text-muted-700 text-lg font-semibold dark:text-white"> {lang('select_language', 'admin_theme')} </h2>
-											</div>
-											<div class="relative h-[calc(100%_-_64px)] w-full px-10">
-												<div class="grid grid-cols-3 py-6">
-													{foreach from=$languages item=language key=flag}
-														<div class="relative my-4 flex items-center justify-center language-selector">
-															<a {if $abbreviationLanguage == $flag}href="#"{else}href="javascript:void(0)" onClick="setLanguage('{$language}', this)"{/if} class="text-muted-500 dark:text-muted-400 group-hover:text-primary-500 transition-colors duration-300">
-																<div class="relative">
-																	<div class="border-muted-200 peer-checked:border-primary-500 dark:border-muted-600 flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-lg transition-all duration-300"><img class="h-10 w-10 rounded-full" src="{$url}application/images/flags2/{$flag}.svg" alt="{$flag} flag icon"></div>
-																	<div class="bg-primary-500 dark:border-muted-800 absolute -end-1 -top-1 h-7 w-7 items-center justify-center rounded-full border-4 text-white peer-checked:flex{if $abbreviationLanguage != $flag} hidden{/if}">
-																		<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" class="icon h-3 w-5" width="1em" height="1em" viewBox="0 0 24 24">
-																			<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"></path>
-																		</svg>
-																	</div>
-																</div>
-																{ucfirst($language)}
-															</a>
-														</div>
-													{/foreach}
-												</div>
-											</div>
-										</div>
-									</div>
+                            <div class="dropdown acp-lang-picker">
+                                <button type="button" class="acp-icon-btn" data-bs-toggle="dropdown" aria-expanded="false" title="{lang('select_language', 'admin_theme')}">
+                                    <img src="{$url}application/images/flags2/{$abbreviationLanguage}.svg" alt="flag icon">
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-end acp-lang-menu" id="language_picker">
+                                    <div class="acp-lang-head">{lang('select_language', 'admin_theme')}</div>
+                                    <div class="acp-lang-grid">
+                                        {foreach from=$languages item=language key=flag}
+                                        <a href="{if $abbreviationLanguage == $flag}#{else}javascript:void(0){/if}" {if $abbreviationLanguage != $flag}onClick="setLanguage('{$language}', this)"{/if} class="acp-lang-item {if $abbreviationLanguage == $flag}is-active{/if}" title="{ucfirst($language)}">
+                                            <img src="{$url}application/images/flags2/{$flag}.svg" alt="{$flag} icon">
+                                            <span>{ucfirst($language)}</span>
+                                        </a>
+                                        {/foreach}
+                                    </div>
                                 </div>
                             </div>
                             <div class="group inline-flex items-center justify-center text-right">
@@ -390,7 +371,7 @@
                             </div>
                         </div>
                     </div>
-                    <main>
+                    <main class="acp-content">
 				        {$page}
                     </main>
                 </div>

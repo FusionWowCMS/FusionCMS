@@ -1,8 +1,8 @@
 {
 	"name": "Admin panel",
 	"description": "Default set of tools and pages for the admin panel",
-	"version": "2.1.0",
-	"date": "2026-06-02",
+	"version": "3.0.0",
+	"date": "2026-12-16",
 	"author": {
 		"name": "FusionCMS",
 		"website": "https:\/\/fusion-hub.com"

@@ -49,6 +49,7 @@ var Settings = {
 		{
 			var div = document.getElementById('add_realm');
 			div.style.display = 'block';
+			setTimeout(function(){ div.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 50);
 		}
 		else
 		{

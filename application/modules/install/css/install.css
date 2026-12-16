@@ -6,3 +6,726 @@
 
 .m-0 {margin: 0 !important;}
 .text-nowrap {white-space: nowrap !important;}
+/* ===== Merged from design.css ===== */
+:root {
+    --inst-primary: rgb(var(--color-primary-500, 139 92 246));
+    --inst-primary-600: rgb(var(--color-primary-600, 124 58 237));
+    --inst-gradient: linear-gradient(120deg, #7c3aed 0%, #8b5cf6 45%, #a855f7 70%, #ec4899 120%);
+    --inst-ring: 0 0 0 4px rgba(139, 92, 246, 0.18);
+
+    --inst-bg: #eef1fa;
+    --inst-surface: #ffffff;
+    --inst-surface-2: #f6f7fd;
+    --inst-surface-3: #eceffa;
+    --inst-border: rgba(15, 23, 42, 0.08);
+    --inst-border-strong: rgba(15, 23, 42, 0.15);
+    --inst-text: #1c2333;
+    --inst-text-soft: #64708a;
+    --inst-text-faint: #94a0b8;
+    --inst-shadow: 0 4px 10px rgba(15, 23, 42, 0.04), 0 30px 60px -30px rgba(30, 27, 75, 0.35);
+}
+
+html.dark {
+    --inst-bg: #090d1a;
+    --inst-surface: #111728;
+    --inst-surface-2: #151c31;
+    --inst-surface-3: #1b243c;
+    --inst-border: rgba(148, 163, 184, 0.12);
+    --inst-border-strong: rgba(148, 163, 184, 0.22);
+    --inst-text: #e7ecf8;
+    --inst-text-soft: #94a3bd;
+    --inst-text-faint: #64748b;
+    --inst-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), 0 34px 70px -32px rgba(0, 0, 0, 0.85);
+}
+
+html,
+body {
+    background: var(--inst-bg) !important;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Tahoma, sans-serif;
+    color: var(--inst-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(820px 480px at 10% -5%, rgba(139, 92, 246, 0.20), transparent 60%),
+        radial-gradient(700px 420px at 100% 10%, rgba(6, 182, 212, 0.14), transparent 60%),
+        radial-gradient(640px 520px at 50% 110%, rgba(236, 72, 153, 0.12), transparent 60%);
+}
+
+html.dark body::before {
+    background:
+        radial-gradient(820px 480px at 10% -5%, rgba(139, 92, 246, 0.28), transparent 60%),
+        radial-gradient(700px 420px at 100% 10%, rgba(6, 182, 212, 0.16), transparent 60%),
+        radial-gradient(640px 520px at 50% 110%, rgba(236, 72, 153, 0.14), transparent 60%);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.4);
+    border-radius: 999px;
+}
+
+/* shell backgrounds become transparent over the aurora */
+body > div.min-h-screen {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+    padding-bottom: 40px !important;
+}
+
+body > div.min-h-screen > .mx-auto {
+    position: relative;
+}
+
+body > div.min-h-screen > .mx-auto > div.py-20,
+body > div.min-h-screen > .mx-auto > div.flex.flex-col.py-20 {
+    background: transparent !important;
+    padding-top: 42px !important;
+    padding-bottom: 10px !important;
+}
+
+/* ------------------------------------------------------------
+   Top bar
+   ------------------------------------------------------------ */
+body > div.min-h-screen > .mx-auto > div.absolute.start-0.top-0 {
+    position: sticky !important;
+    top: 12px;
+    z-index: 35;
+    height: 68px !important;
+    margin: 12px auto 0;
+    width: 100%;
+    max-width: 1400px;
+    background: color-mix(in srgb, var(--inst-surface) 82%, transparent) !important;
+    border: 1px solid var(--inst-border) !important;
+    box-shadow: 0 18px 40px -28px rgba(30, 27, 75, 0.45);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+body > div.min-h-screen > .mx-auto > div.absolute.start-0.top-0 > .relative {
+    height: 68px !important;
+    padding: 0 18px !important;
+}
+
+body > div.min-h-screen > .mx-auto > div.absolute.start-0.top-0 img {
+    filter: brightness(0);
+    opacity: 0.88;
+    width: 176px !important;
+    border-right-color: var(--inst-border) !important;
+}
+
+html.dark body > div.min-h-screen > .mx-auto > div.absolute.start-0.top-0 img {
+    filter: brightness(0) invert(1);
+    opacity: 0.95;
+}
+
+body > div.min-h-screen > .mx-auto > div.absolute.start-0.top-0 [_step_] p {
+    color: var(--inst-text-soft) !important;
+    font-size: 0.8rem;
+}
+
+body > div.min-h-screen > .mx-auto > div.absolute.start-0.top-0 [_step_] h2 {
+    color: var(--inst-text) !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem;
+}
+
+/* step dropdown */
+.option-menu {
+    border-radius: 10px;
+    color: var(--inst-text-soft);
+    transition: background 0.2s ease;
+}
+
+.option-menu:hover {
+    background: var(--inst-surface-2);
+}
+
+.menus {
+    background: var(--inst-surface) !important;
+    border: 1px solid var(--inst-border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--inst-shadow) !important;
+    padding: 8px !important;
+    width: 230px !important;
+}
+
+.menus li {
+    border-radius: 10px;
+    padding: 9px 12px !important;
+    transition: background 0.2s ease;
+}
+
+.menus li p {
+    color: var(--inst-text-faint) !important;
+}
+
+.menus li h4 {
+    color: var(--inst-text) !important;
+}
+
+.menus li .router-link-active p,
+.menus li .router-link-active h4 {
+    color: var(--inst-primary-600) !important;
+}
+
+html.dark .menus li .router-link-active h4 {
+    color: #c4b5fd !important;
+}
+
+/* progress bar */
+#progressbar.nui-progress {
+    height: 4px !important;
+    background: color-mix(in srgb, var(--inst-text) 8%, transparent) !important;
+    border-radius: 0 0 20px 20px;
+    overflow: hidden;
+}
+
+#progressbar .nui-progress-bar {
+    background: var(--inst-gradient) !important;
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.75);
+    border-radius: 0 999px 999px 0;
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.box.big.step {
+    position: relative;
+    width: 100%;
+    padding: 42px 44px 36px !important;
+    margin: 0 !important;
+    background: var(--inst-surface) !important;
+    border: 1px solid var(--inst-border) !important;
+    border-radius: 4px !important;
+    box-shadow: var(--inst-shadow) !important;
+    overflow: hidden;
+    text-align: start;
+}
+
+.box.big.step::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 4px;
+    background: var(--inst-gradient);
+    opacity: 0.95;
+}
+
+.box.big.step::after {
+    content: "";
+    position: absolute;
+    top: -120px;
+    inset-inline-end: -120px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(139, 92, 246, 0.16), transparent);
+    pointer-events: none;
+}
+
+.box.big.step > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* flatten the legacy outer wrapper around each step */
+.mx-auto.w-full.max-w-7xl .col-span-12 > div.border {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+}
+
+/* strip old inner cards (language picker, welcome step) */
+.box.big.step .shadow-xl,
+.box.big.step .rounded-md.border {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* headings that were hard-coded white */
+.box.big.step .text-white,
+.box.big.step h2,
+.box.big.step h3 {
+    color: var(--inst-text) !important;
+}
+
+.box.big.step h2 {
+    font-family: "Karla", "Inter", Tahoma, sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+.box.big.step h3 {
+    font-family: "Karla", "Inter", Tahoma, sans-serif;
+    font-size: 1.35rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.015em;
+}
+
+.box.big.step .text-muted-500,
+.box.big.step .text-muted-400 {
+    color: var(--inst-text-soft) !important;
+}
+
+.box.big.step img {
+    border-radius: 12px;
+}
+
+.box.big.step > div > img:first-child {
+    display: none;
+}
+
+/* ------------------------------------------------------------
+   Forms
+   ------------------------------------------------------------ */
+.box.big.step label {
+    color: var(--inst-text-soft) !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.box.big.step input[type="text"],
+.box.big.step input[type="password"],
+.box.big.step input[type="number"],
+.box.big.step input[type="email"],
+.box.big.step select,
+.box.big.step textarea {
+    width: 100%;
+    height: 46px !important;
+    padding: 10px 14px !important;
+    background: var(--inst-surface-2) !important;
+    border: 1px solid var(--inst-border-strong) !important;
+    border-radius: 13px !important;
+    color: var(--inst-text) !important;
+    font-family: inherit !important;
+    font-size: 0.88rem !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.box.big.step input[type="text"],
+.box.big.step input[type="password"],
+.box.big.step input[type="number"],
+.box.big.step input[type="email"] {
+    padding-inline-start: 60px !important;
+}
+
+.box.big.step input::placeholder,
+.box.big.step textarea::placeholder {
+    color: var(--inst-text-faint) !important;
+}
+
+.box.big.step input:focus,
+.box.big.step select:focus,
+.box.big.step textarea:focus {
+    outline: none !important;
+    border-color: var(--inst-primary) !important;
+    background: var(--inst-surface) !important;
+    box-shadow: var(--inst-ring) !important;
+}
+
+.box.big.step select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--inst-text-soft) 50%),
+        linear-gradient(135deg, var(--inst-text-soft) 50%, transparent 50%) !important;
+    background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50% !important;
+    background-size: 5px 5px, 5px 5px !important;
+    background-repeat: no-repeat !important;
+    padding-inline-end: 40px !important;
+}
+
+[dir="rtl"] .box.big.step select {
+    background-position: 20px 50%, 15px 50% !important;
+}
+
+.box.big.step .group\/nui-input > div.h-10.w-10 {
+    color: var(--inst-text-faint) !important;
+    height: 46px !important;
+}
+
+/* section subtitle blocks */
+.box.big.step fieldset {
+    padding: 22px;
+    border-radius: 18px;
+    background: var(--inst-surface-2) !important;
+    border: 1px solid var(--inst-border) !important;
+}
+
+.box.big.step fieldset .mb-6 p:first-child {
+    color: var(--inst-text) !important;
+}
+
+.box.big.step fieldset .mb-6 p:last-child {
+    color: var(--inst-text-soft) !important;
+}
+
+/* ------------------------------------------------------------
+   Language picker
+   ------------------------------------------------------------ */
+.box.big.step .grid.grid-cols-4 {
+    gap: 10px;
+    padding: 18px 6px !important;
+}
+
+.box.big.step .grid.grid-cols-4 > div {
+    margin: 0 !important;
+}
+
+.box.big.step .peer + div {
+    border: 2px solid var(--inst-border-strong) !important;
+    background: var(--inst-surface-2);
+    box-shadow: none !important;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.box.big.step .peer:hover + div {
+    transform: translateY(-3px);
+    border-color: var(--inst-primary) !important;
+}
+
+.box.big.step .peer:checked + div {
+    border-color: var(--inst-primary) !important;
+    background: color-mix(in srgb, var(--inst-primary) 12%, var(--inst-surface));
+    box-shadow: 0 12px 26px -14px rgba(124, 58, 237, 0.7) !important;
+}
+
+.box.big.step .peer + div img {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50%;
+}
+
+/* ------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------ */
+.box.big.step .is-button,
+.box.big.step button,
+.box.big.step .next,
+.box.big.step .prev,
+#install_after_actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px !important;
+    padding: 11px 22px !important;
+    border-radius: 13px !important;
+    border: 1px solid transparent !important;
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background 0.2s ease !important;
+}
+
+.box.big.step .is-button:hover,
+.box.big.step button:hover {
+    transform: translateY(-1px);
+}
+
+.box.big.step .is-button.bg-primary-500,
+.box.big.step .next,
+.box.big.step button[type="submit"],
+#install_after_actions a {
+    background: var(--inst-gradient) !important;
+    color: #ffffff !important;
+    box-shadow: 0 14px 28px -14px rgba(124, 58, 237, 0.85) !important;
+}
+
+.box.big.step .is-button.bg-primary-500:hover,
+.box.big.step .next:hover,
+.box.big.step button[type="submit"]:hover,
+#install_after_actions a:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 18px 34px -14px rgba(124, 58, 237, 0.95) !important;
+}
+
+.box.big.step .is-button-default,
+.box.big.step .prev {
+    background: var(--inst-surface-2) !important;
+    color: var(--inst-text) !important;
+    border-color: var(--inst-border-strong) !important;
+    box-shadow: none !important;
+}
+
+.box.big.step .is-button-default:hover,
+.box.big.step .prev:hover {
+    background: var(--inst-surface-3) !important;
+}
+
+.box.big.step .is-button:disabled,
+.box.big.step button:disabled {
+    opacity: 0.55;
+    transform: none !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+}
+
+.installer_navigation {
+    margin-top: 26px !important;
+    padding-top: 22px;
+    border-top: 1px solid var(--inst-border);
+    gap: 12px !important;
+}
+
+.realmAdd {
+    margin: 18px 0;
+}
+
+.realmAdd button {
+    width: auto !important;
+    padding-inline: 26px !important;
+}
+
+/* ------------------------------------------------------------
+   Requirements / logs / helpers
+   ------------------------------------------------------------ */
+.box.big.step .introduction {
+    width: 100% !important;
+    margin: 0 0 18px !important;
+}
+
+.box.big.step .introduction h3 {
+    margin: 0 0 6px;
+}
+
+.box.big.step .folder-permissions > div,
+.box.big.step [id$="_folder"] {
+    margin: 8px 0 !important;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--inst-surface-2) !important;
+    border: 1px solid var(--inst-border) !important;
+    color: var(--inst-text) !important;
+    font-weight: 500 !important;
+    font-size: 0.86rem;
+}
+
+.box.big.step .php-version,
+.box.big.step .php-extensions,
+.box.big.step .apache-modules {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--inst-surface-2) !important;
+    border: 1px solid var(--inst-border) !important;
+    line-height: 1.9;
+}
+
+.box.big.step .php-version h4,
+.box.big.step .php-extensions h4,
+.box.big.step .apache-modules h4 {
+    margin-bottom: 10px;
+}
+
+.box.big.step .php-extensions span,
+.box.big.step .apache-modules span {
+    display: inline-block;
+    margin: 3px 2px;
+    border-radius: 999px;
+    background: var(--inst-surface-3) !important;
+    color: var(--inst-text-soft) !important;
+    font-size: 0.75rem !important;
+    font-weight: 600;
+    padding: 4px 10px !important;
+}
+
+.box.big.step .check-result {
+    font-weight: 700;
+}
+
+.box.big.step .how_to_box {
+    margin: 16px 0 4px !important;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--inst-border);
+}
+
+.box.big.step .how_to_box .title {
+    background: var(--inst-gradient) !important;
+    color: #fff !important;
+    padding: 10px 14px !important;
+    font-weight: 700;
+    text-shadow: none !important;
+}
+
+.box.big.step .how_to_box .content {
+    background: var(--inst-surface-2) !important;
+    color: var(--inst-text-soft) !important;
+    line-height: 1.8 !important;
+}
+
+.box.big.step .how_to_box .content code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--inst-surface-3);
+    color: var(--inst-primary-600);
+}
+
+html.dark .box.big.step .how_to_box .content code {
+    color: #c4b5fd;
+}
+
+#install,
+[install] {
+    display: block;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--inst-surface-2) !important;
+    border: 1px solid var(--inst-border) !important;
+    color: var(--inst-text) !important;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+[migrate_logs] {
+    margin-top: 16px;
+    color: var(--inst-text-soft) !important;
+    line-height: 1.8;
+}
+
+.realm_field .card,
+#realm_field .border {
+    border-radius: 16px !important;
+}
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+body > div.min-h-screen > .mx-auto > div.text-center {
+    margin-top: 28px;
+    color: var(--inst-text-soft) !important;
+    font-size: 0.82rem;
+}
+
+body > div.min-h-screen > .mx-auto > div.text-center a {
+    color: var(--inst-text-soft);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+body > div.min-h-screen > .mx-auto > div.text-center a:hover {
+    color: var(--inst-primary-600);
+}
+
+/* ------------------------------------------------------------
+   Popups / alerts
+   ------------------------------------------------------------ */
+#popup_bg {
+    background: rgba(8, 10, 25, 0.62) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    height: 100% !important;
+    inset: 0;
+}
+
+.popup {
+    top: 50% !important;
+    left: 50% !important;
+    margin: 0 !important;
+    transform: translate(-50%, -50%);
+    width: min(440px, calc(100% - 32px)) !important;
+    padding: 28px !important;
+    border-radius: 22px !important;
+    background: var(--inst-surface) !important;
+    border: 1px solid var(--inst-border) !important;
+    box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.6) !important;
+}
+
+.popup h1,
+.popup .popup_question,
+.popup .popup_message {
+    color: var(--inst-text) !important;
+    font-family: "Karla", "Inter", Tahoma, sans-serif;
+    font-size: 1.1rem !important;
+    font-weight: 700;
+    text-align: center;
+}
+
+.popup .popup_links {
+    width: 100% !important;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px !important;
+}
+
+.popup .popup_links button,
+.popup .popup_links a {
+    float: none !important;
+    width: auto !important;
+    min-width: 120px;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px !important;
+    padding: 10px 18px !important;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-shadow: none !important;
+}
+
+.popup #confirm_hide,
+.popup .is-button-default {
+    background: var(--inst-surface-2) !important;
+    color: var(--inst-text) !important;
+    border: 1px solid var(--inst-border-strong) !important;
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+@media (max-width: 768px) {
+    .box.big.step {
+        padding: 28px 20px 24px !important;
+        border-radius: 20px !important;
+    }
+
+    body > div.min-h-screen > .mx-auto > div.absolute.start-0.top-0 {
+        position: relative !important;
+        top: 0;
+        margin: 0;
+        width: 100%;
+        border-radius: 0;
+        border-inline: 0;
+        border-top: 0;
+    }
+
+    .box.big.step fieldset {
+        padding: 16px;
+    }
+
+    .box.big.step .grid.grid-cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}

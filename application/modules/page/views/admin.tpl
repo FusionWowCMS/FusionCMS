@@ -1,32 +1,40 @@
-<div class="card">
-	<header class="card-header">{lang('pages', 'page')}(<div style="display:inline;" id="page_count">{if !$pages}0{else}{count($pages)}{/if}</div>)
+<div class="acp-page-head">
+	<div>
+		<span class="acp-eyebrow"><i class="fa-duotone fa-window-maximize"></i> {lang('pages', 'page')}</span>
+		<h2>{lang('pages', 'page')} <span class="acp-badge acp-badge-primary" id="page_count">{if !$pages}0{else}{count($pages)}{/if}</span></h2>
+	</div>
+	<div class="acp-toolbar">
 		{if hasPermission("canAdd")}
-		<a class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md pull-right" href="{$url}page/admin/new">{lang('create_page', 'page')}</a>
-	</header>
-	{/if}
-	<div class="card-body">
-		<table class="table table-responsive-md table-hover">
+			<a class="btn btn-primary" href="{$url}page/admin/new"><i class="fa-duotone fa-plus"></i> {lang('create_page', 'page')}</a>
+		{/if}
+	</div>
+</div>
+
+<section class="acp-panel acp-panel-flush">
+	<div class="acp-table-wrap" style="border:0;border-radius:0">
+		<table class="table table-hover">
 			<thead>
 			<tr>
-				<th scope="col" class="name">{lang('page', 'page')}</th>
-				<th scope="col" class="items">{lang('name', 'page')}</th>
-				<th scope="col" style="text-align:center;" class="actions">{lang('actions', 'page')}</th>
+				<th scope="col">{lang('page', 'page')}</th>
+				<th scope="col">{lang('name', 'page')}</th>
+				<th scope="col" style="text-align:center">{lang('actions', 'page')}</th>
 			</tr>
 			</thead>
 			<tbody>
 			{if $pages}
 				{foreach from=$pages item=page}
 					<tr>
-						<td width="25%"><a href="{$url}page/{$page.identifier}/" target="_blank">/page/{$page.identifier}/</a></td>
-						<td width="60%"><b>{$page.name}</b></td>
-						<td style="text-align:right;">
-							{if hasPermission("canEdit")}
-								<a href="{$url}page/admin/edit/{$page.id}"><button type="button" class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md">{lang('edit', 'page')}</button></a>&nbsp;
-							{/if}
-
-							{if hasPermission("canRemove")}
-								<a href="javascript:void(0)" onClick="Pages.remove({$page.id}, this)"><button type="button" class="relative font-sans font-normal text-sm inline-flex items-center justify-center leading-5 no-underline h-8 px-3 py-2 space-x-1 border nui-focus transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:enabled:shadow-none text-muted-700 border-muted-300 dark:text-white dark:bg-muted-700 dark:border-muted-600 dark:hover:enabled:bg-muted-600 hover:enabled:bg-muted-50 dark:active:enabled:bg-muted-700/70 active:enabled:bg-muted-100 rounded-md">{lang('remove', 'page')}</button></a>
-							{/if}
+						<td style="width:28%"><a href="{$url}page/{$page.identifier}/" target="_blank">/page/{$page.identifier}/</a></td>
+						<td><strong>{$page.name}</strong></td>
+						<td style="text-align:center">
+							<div class="acp-toolbar" style="justify-content:center">
+								{if hasPermission("canEdit")}
+									<a class="btn btn-secondary btn-sm" href="{$url}page/admin/edit/{$page.id}"><i class="fa-duotone fa-pen"></i> {lang('edit', 'page')}</a>
+								{/if}
+								{if hasPermission("canRemove")}
+									<a class="btn btn-danger btn-sm" href="javascript:void(0)" onClick="Pages.remove({$page.id}, this)"><i class="fa-duotone fa-trash"></i> {lang('remove', 'page')}</a>
+								{/if}
+							</div>
 						</td>
 					</tr>
 				{/foreach}
@@ -34,4 +42,4 @@
 			</tbody>
 		</table>
 	</div>
-</div>
+</section>
