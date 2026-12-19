@@ -775,6 +775,66 @@ CREATE TABLE `gm_log` (
 -- ----------------------------
 
 -- ----------------------------
+-- Table structure for gm_ticket_meta
+-- ----------------------------
+DROP TABLE IF EXISTS `gm_ticket_meta`;
+CREATE TABLE `gm_ticket_meta` (
+    `id`          INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+    `realm_id`    INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    `ticket_id`   INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    `priority`    ENUM('low','normal','high','urgent') NOT NULL DEFAULT 'normal',
+    `assigned_to` INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    `note`        TEXT             NULL,
+    `updated_by`  INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    `updated_at`  INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uniq_realm_ticket` (`realm_id`, `ticket_id`),
+    KEY `idx_assigned` (`assigned_to`),
+    KEY `idx_priority` (`priority`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------
+-- Records of gm_ticket_meta
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for gm_character_notes
+-- ----------------------------
+DROP TABLE IF EXISTS `gm_character_notes`;
+CREATE TABLE `gm_character_notes` (
+    `id`         INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+    `realm_id`   INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    `guid`       INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    `note`       TEXT             NULL,
+    `created_by` INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    `created_at` INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`id`),
+    KEY `idx_character` (`realm_id`, `guid`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------
+-- Records of gm_character_notes
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for gm_announcements
+-- ----------------------------
+DROP TABLE IF EXISTS `gm_announcements`;
+CREATE TABLE `gm_announcements` (
+    `id`         INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+    `realm_id`   INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    `message`    TEXT             NOT NULL,
+    `sent_by`    INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    `sent_at`    INT(11) UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`id`),
+    KEY `idx_realm_time` (`realm_id`, `sent_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------
+-- Records of gm_announcements
+-- ----------------------------
+
+-- ----------------------------
 -- Table structure for monthly_income
 -- ----------------------------
 DROP TABLE IF EXISTS `monthly_income`;

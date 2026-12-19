@@ -1,62 +1,127 @@
 {
-	"name":"GM panel",
-	"description":"Provides web tools for game masters",
-	"version": "2.1.0",
-	"date": "2023-05-30",
+	"name": "GM panel",
+	"description": "The game master dashboard: ticket queue, player and character tools, ban management, announcements and a full activity log.",
+	"version": "3.0.0",
+	"date": "2026-12-19",
+	"min_required_version": "9.5.0",
 	"author":
 	{
-		"name":"FusionCMS",
-		"website":"https://github.com/FusionWowCMS/FusionCMS"
+		"name": "FusionCMS",
+		"website": "https://github.com/FusionWowCMS/FusionCMS"
 	},
 
 	"permissions": {
-		"view": { "default": false, "description": "View the GM panel. Required for all GM-tools." },
-		"sendItem": { "default": false, "description": "Send items to players" },
+		"view": { "default": false, "description": "View the GM dashboard. Required for all GM tools." },
+		"tickets": { "default": false, "description": "See the ticket queue of every realm" },
+		"answer": { "default": false, "description": "Answer and close tickets" },
 		"unstuck": { "default": false, "description": "Use the unstuck tool on players" },
-		"answer": { "default": false, "description": "Answer tickets" },
+		"sendItem": { "default": false, "description": "Send items to players" },
+		"sendMail": { "default": false, "description": "Send in-game mail and money to players" },
 		"kick": { "default": false, "description": "Kick players" },
-		"ban": { "default": false, "description": "Ban players" },
-		"unban": { "default": false, "description": "UnBan players" },
-		"history": { "default": false, "description": "View GM actions" }
+		"ban": { "default": false, "description": "Ban accounts and IP addresses" },
+		"unban": { "default": false, "description": "Lift account and IP bans" },
+		"players": { "default": false, "description": "Browse the player list and open character profiles" },
+		"mute": { "default": false, "description": "Mute and unmute players" },
+		"freeze": { "default": false, "description": "Freeze and unfreeze players" },
+		"summon": { "default": false, "description": "Summon, teleport and jump to characters" },
+		"revive": { "default": false, "description": "Revive and heal characters" },
+		"setLevel": { "default": false, "description": "Change the level of a character" },
+		"setMoney": { "default": false, "description": "Change the gold of a character" },
+		"notes": { "default": false, "description": "Read and write private staff notes about a character" },
+		"ticketPriority": { "default": false, "description": "Change the priority, the assignee and the internal note of a ticket" },
+		"announce": { "default": false, "description": "Broadcast a message to a whole realm" },
+		"history": { "default": false, "description": "View the GM activity log" },
+		"exportHistory": { "default": false, "description": "Export the GM activity log" }
 	},
 
 	"roles": {
-		"manageTickets": {
-			"description": "View the GM panel. Required for all GM-tools.",
+		"trialGm": {
+			"description": "Trial game master: the ticket queue and the unstuck tool.",
 			"dangerLevel": 1,
 
 			"permissions": {
 				"view": true,
-				"unstuck": true,
+				"tickets": true,
 				"answer": true,
-				"kick": true,
-				"ban": true
+				"unstuck": true
 			}
 		},
-		"manageBans": {
-			"description": "View the account and ip banned in GM panel.",
+
+		"gameMaster": {
+			"description": "Game master: tickets, player tools and item delivery.",
 			"dangerLevel": 2,
 
 			"permissions": {
 				"view": true,
-				"ban": true,
-				"unban": true
+				"tickets": true,
+				"answer": true,
+				"unstuck": true,
+				"sendItem": true,
+				"sendMail": true,
+				"kick": true,
+				"players": true,
+				"mute": true,
+				"freeze": true,
+				"summon": true,
+				"revive": true,
+				"notes": true
 			}
 		},
-		"sendItems": {
-			"description": "Send items to players",
+
+		"seniorGm": {
+			"description": "Senior game master: adds bans and the destructive character tools.",
 			"dangerLevel": 3,
 
 			"permissions": {
-				"sendItem": true
+				"view": true,
+				"tickets": true,
+				"answer": true,
+				"unstuck": true,
+				"sendItem": true,
+				"sendMail": true,
+				"kick": true,
+				"ban": true,
+				"unban": true,
+				"players": true,
+				"mute": true,
+				"freeze": true,
+				"summon": true,
+				"revive": true,
+				"setLevel": true,
+				"setMoney": true,
+				"notes": true,
+				"ticketPriority": true,
+				"announce": true,
+				"history": true
 			}
 		},
-		"viewHistory": {
-			"description": "View GM actions",
-			"dangerLevel": 2,
+
+		"gmAdmin": {
+			"description": "Lead game master: every tool of the module. <font style='color:red;'>Admin-tool</font>",
+			"dangerLevel": 4,
 
 			"permissions": {
-				"history": true
+				"view": true,
+				"tickets": true,
+				"answer": true,
+				"unstuck": true,
+				"sendItem": true,
+				"sendMail": true,
+				"kick": true,
+				"ban": true,
+				"unban": true,
+				"players": true,
+				"mute": true,
+				"freeze": true,
+				"summon": true,
+				"revive": true,
+				"setLevel": true,
+				"setMoney": true,
+				"notes": true,
+				"ticketPriority": true,
+				"announce": true,
+				"history": true,
+				"exportHistory": true
 			}
 		}
 	},

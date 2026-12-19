@@ -1,93 +1,108 @@
-<div class="container">
-    <div class="row">
-        <div class="col-lg-4 py-5 pe-lg-5">
-            <div class="section-header"><span>{lang("gm_panel", "gm")}</span></div>
-            <div class="section-body">
-                <div class="list-group mt-3">
-                    <a href="{$url}gm" class="list-group-item list-group-item-action  {if $link_active == 'gm'}active{/if}">{lang("ticket_list", "gm")}</a>
-                    {if hasPermission("ban")}<a href="{$url}gm/account_banned" class="list-group-item list-group-item-action  {if $link_active == 'account_banned'}active{/if}">{lang("banned_account_list", "gm")}</a>{/if}
-                    {if hasPermission("ban")}<a href="{$url}gm/ip_banned" class="list-group-item list-group-item-action  {if $link_active == 'ip_banned'}active{/if}">{lang("banned_ip_list", "gm")}</a>{/if}
-                    {if hasPermission("ban")}<a href="{$url}gm/history" class="list-group-item list-group-item-action  {if $link_active == 'history'}active{/if}">{lang("history_list", "gm")}</a>{/if}
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-8 py-lg-5 pb-5 pb-lg-0 table-responsive">
-            <div class="section-header"><span>{lang("banned_account_list_active", "gm")}</span></div>
-            <div id="top_tools">
-                {if hasPermission("ban")}
-                    <a href="javascript:void(0)" onClick="Gm.ban()" class="nice_button">
-                        <img src="{$url}application/images/icons/cross.png" alt="{lang("ban", "gm")}">
-                        {lang("ban", "gm")}
-                    </a>
-                {/if}
-            </div>
-            {if $accountsBanActive}
-                <table class="table table-bordered table-striped mb-0 dataTable no-footer nice_table">
-                    <thead>
-                        <tr>
-                            <th>{lang("account", "gm")}</th>
-                            <th>{lang("banned_at", "gm")}</th>
-                            <th>{lang("unbanned_at", "gm")}</th>
-                            <th>{lang("ban_reason", "gm")}</th>
-                            <th>{lang("banned_by", "gm")}</th>
-                            <th>{lang("action", "gm")}</th>
-                        </tr>
-                    </thead>
+{include file="modules/gm/views/partials/nav.tpl"}
 
-                    <tbody>
-                        {if $accountsBanActive}
-                            {foreach from=$accountsBanActive item=account}
-                                <tr role="row">
-                                    <td><a data-bs-toggle="tooltip" data-bs-placement="top" title="View profile" href="{$url}profile/{$account.id}" target="_blank">{$CI->user->getUsername($account.id)} ({$account.id})</a></td>
-                                    <td>{date("Y/m/d H:i:s", $account.bandate)}</td>
-                                    <td>{date("Y/m/d H:i:s", $account.unbandate)}</td>
-                                    <td>{$account.banreason}</td>
-                                    <td>{$account.bannedby}</td>
-                                    <td class="text-center"><a data-bs-toggle="tooltip" data-bs-placement="top" title="Unban" href="javascript:void(0)" onClick="Gm.unbanAcc({$account.id}, this)" ><i class="fa-duotone fa-lock-open"></i></a></td>
-                                </tr>
-                            {/foreach}
-                        {/if}
-                    <tbody>
-                </table>
-            {else}
-                <div style="padding:20px;">{lang("no_data", "gm")}</div>
+<div class="gm">
+
+    <div class="gm-bar">
+        <div class="gm-tabs">
+            <a class="gm-tab {if $status == 'active'}active{/if}" href="{$url}gm/account_banned">
+                <i class="fa-solid fa-user-lock"></i> {lang("banned_account_list_active", "gm")}
+                <span class="gm-tab-count">{$active_count}</span>
+            </a>
+            <a class="gm-tab {if $status == 'expired'}active{/if}" href="{$url}gm/account_banned/index/expired">
+                <i class="fa-solid fa-clock-rotate-left"></i> {lang("banned_account_list_expired", "gm")}
+                <span class="gm-tab-count">{$permanent_count}</span>
+            </a>
+        </div>
+
+        <div class="gm-bar-tools">
+            <input type="text" class="gm-input gm-input-sm" id="gm-ban-search" placeholder="{lang("search", "gm")}"
+                   onkeyup="Gm.filterRows(this, '#gm-ban-table', '.gm-filter-empty')" />
+            {if $can_ban}
+                <button type="button" class="gm-btn gm-btn-warning" onclick="Gm.banAccount()">
+                    <i class="fa-solid fa-gavel"></i> {lang("ban_account_short", "gm")}
+                </button>
             {/if}
-            <div class="section-header mt-5"><span>{lang("banned_account_list_expired", "gm")}</span></div>
-            {if $accountsBanActive}
-                <table class="table table-bordered table-striped mb-0 dataTable no-footer nice_table">
-                    <thead>
+        </div>
+    </div>
+
+    {if $bans}
+        <div class="gm-table-wrap gm-table-card">
+            <table class="gm-table" id="gm-ban-table">
+                <thead>
                     <tr>
                         <th>{lang("account", "gm")}</th>
                         <th>{lang("banned_at", "gm")}</th>
                         <th>{lang("unbanned_at", "gm")}</th>
-                        <th>{lang("banned_by", "gm")}</th>
+                        <th>{lang("remaining", "gm")}</th>
                         <th>{lang("ban_reason", "gm")}</th>
+                        <th>{lang("banned_by", "gm")}</th>
+                        <th class="gm-right">{lang("action", "gm")}</th>
                     </tr>
-                    </thead>
+                </thead>
+                <tbody>
+                    {foreach from=$bans item=ban}
+                        <tr>
+                            <td>
+                                <a href="{$url}profile/{$ban.account_id}" target="_blank">{$ban.username|escape}</a>
+                                <span class="gm-muted gm-small">#{$ban.account_id}</span>
+                            </td>
+                            <td class="gm-muted">{if $ban.bandate}{date("Y-m-d H:i", $ban.bandate)}{else}-{/if}</td>
+                            <td class="gm-muted">
+                                {if $ban.permanent}
+                                    <span class="gm-badge gm-badge-permanent">{lang("permanent", "gm")}</span>
+                                {else}
+                                    {date("Y-m-d H:i", $ban.unbandate)}
+                                {/if}
+                            </td>
+                            <td>
+                                <span class="gm-age {if $ban.remaining == 0}age-ok{elseif $ban.remaining < 86400}age-warning{else}age-high{/if}">
+                                    {$ban.remaining_text|escape}
+                                </span>
+                            </td>
+                            <td class="gm-quote">{$ban.banreason|escape|default:"-"}</td>
+                            <td class="gm-muted">{$ban.bannedby|escape|default:"-"}</td>
+                            <td class="gm-right">
+                                {if $can_unban}
+                                    <button type="button" class="gm-btn gm-btn-primary gm-btn-sm"
+                                            onclick="Gm.unbanAccount({$ban.account_id}, '{$ban.username|escape:"javascript"}')">
+                                        <i class="fa-solid fa-lock-open"></i> {lang("unban", "gm")}
+                                    </button>
+                                {/if}
+                            </td>
+                        </tr>
+                    {/foreach}
+                </tbody>
+            </table>
 
-                    <tbody>
-                    {if $accountsBanExpired}
-                        {foreach from=$accountsBanExpired item=account}
-                            <tr role="row">
-                                <td><a data-bs-toggle="tooltip" data-bs-placement="top" title="View profile" href="{$url}profile/{$account.id}" target="_blank">{$CI->user->getUsername($account.id)} ({$account.id})</a></td>
-                                <td>{date("Y/m/d H:i:s", $account.bandate)}</td>
-                                <td>{date("Y/m/d H:i:s", $account.unbandate)}</td>
-                                <td>{$account.bannedby}</td>
-                                <td>{$account.banreason}</td>
-                            </tr>
-                        {/foreach}
-                    {/if}
-                    <tbody>
-                </table>
-            {else}
-                <div style="padding:20px;">{lang("no_data", "gm")}</div>
-            {/if}
+            <div class="gm-empty gm-filter-empty" hidden>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>{lang("no_match", "gm")}</span>
+            </div>
         </div>
-    </div>
+    {else}
+        <div class="gm-empty gm-empty-lg">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>{lang("no_data", "gm")}</span>
+        </div>
+    {/if}
+
+    {if $can_unban}
+        <p class="gm-hint">
+            <i class="fa-solid fa-circle-info"></i> {lang("unban_hint", "gm")}
+        </p>
+    {/if}
 </div>
 
-<script>
-    $(document).ready(function() {
-        $('.nice_table').DataTable();
-    } );
-</script>
+<div class="gm-data" hidden>
+    <select id="gm-ban-durations">
+        {foreach from=$ban_durations item=label key=hours}
+            <option value="{$hours}">{$label|escape}</option>
+        {/foreach}
+    </select>
+
+    <select id="gm-ban-reasons">
+        {foreach from=$reasons item=reason key=key}
+            <option value="{$key}">{$reason|escape}</option>
+        {/foreach}
+    </select>
+</div>
