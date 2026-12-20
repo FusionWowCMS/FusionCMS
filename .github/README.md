@@ -116,11 +116,29 @@ contributions you make are **greatly appreciated**.
 
 ## License
 
-The FusionCMS source is released under the [GNU AGPL v3](https://github.com/FusionWowCMS/FusionCMS/blob/main/LICENSE)
+FusionCMS is source-available software distributed under
+the FusionCMS Proprietary Source-Available License v1.0.
+
+The license permits private modification, self-hosting,
+and operation of publicly accessible websites and gaming
+realms without requiring publication of private modifications.
+
+Developers are also permitted to create, sell, and distribute
+independent themes, modules, plugins, and extensions for FusionCMS.
+
+Selling, redistributing, or sublicensing FusionCMS itself
+or modified versions of its core software is prohibited.
+
+See [LICENSE.md](https://github.com/FusionWowCMS/FusionCMS/blob/main/LICENSE) for the complete license terms.
 
 ## Sponsor this project
-> [!TIP]
-> [Donate with Cryptocurrency](https://paylink.payment4.com/en/Fusion%20CMS/007d3e04-643d-4105-b113-d37ad09e747e)
+> <img src="https://raw.githubusercontent.com/Nightprince/cryptoicons/master/SVG/btc.svg" width="15" height="15"> BTC: 18yAioyePZYdvmiqMafFDP5AJ5iRCoGSP
+
+> <img src="https://raw.githubusercontent.com/Nightprince/cryptoicons/master/SVG/eth.svg" width="15" height="15"> ETH(ERC20): 0x8Dfe266213BCBc94AEB5002cbaC3fF102a45C2d1
+
+> <img src="https://raw.githubusercontent.com/Nightprince/cryptoicons/master/SVG/usdt.svg" width="15" height="15"> USDT(TRC20): 18yAioyePZYdvmiqMafFDP5AJ5iRCoGSP
+
+> <img src="https://raw.githubusercontent.com/Nightprince/cryptoicons/master/SVG/ton.svg" width="15" height="15"> TON: EQBUvnyxEEryVdUI9ir8Dd1EvpWGqAP9nKNXBWyWgyF2DTdz
 
 ## Authors & Contributors
 
