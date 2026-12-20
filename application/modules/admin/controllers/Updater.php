@@ -714,7 +714,6 @@ class Updater extends MX_Controller
                 'max' => 10,
             ],
             'user_agent'      => 'Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1',
-            'version'         => CURL_HTTP_VERSION_2_0,
             'verify'          => false,
         ];
 
