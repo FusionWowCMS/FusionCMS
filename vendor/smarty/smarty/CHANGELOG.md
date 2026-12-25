@@ -6,6 +6,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.9.5] - 2026-12-20
+- Security: a `$smarty.const` or `$smarty.config` index containing `][` inside a quoted string no longer breaks out of the generated PHP, which let a template author inject code into the compiled template even with a security policy enabled (GHSA-9cmp-frq8-fff8)
+
+
+## [5.9.4] - 2026-12-20
+- Security: a template could capture a genuine `{nocache}` block and rewrite the PHP body between its (still valid, current-hash) markers with a modifier such as `regex_replace`, so the forged region was copied into the generated cache file verbatim and executed as PHP on the next `include()` (CWE-94 code injection); the cache writer now only copies a nocache region verbatim when its body was emitted by a trusted nocache emitter during the same render, and neutralizes any other marker-delimited body like ordinary output. Not prevented by `enableSecurity()` and does not need caching globally enabled (GHSA-4qj8-vmh5-pr46)
+
+
+## [5.9.3] - 2026-12-20
+- Security: PHP tags split over a `{strip}` boundary (e.g. `<{strip}?php ... ?{/strip}>`) are now escaped like any other PHP tag in template text, instead of being reassembled into executable code in the compiled template (CWE-94 code injection)
+- Security: `{ldelim}` and `{rdelim}` now output their delimiter as an escaped PHP string, so custom delimiters containing `<` or `>` can no longer be combined with template text into an executable PHP tag in the compiled template (CWE-94 code injection)
+
+
+## [5.9.2] - 2026-12-20
+- Security: the built-in `stream:` resource type now enforces the `template_dir`/`secure_dir` boundary for the `file://` wrapper, so a template such as `stream:file:///absolute/path` can no longer bypass `Security` to read local files that the `file:` resource already blocks (CWE-22). Whitelisting the directory via `secure_dir` re-enables access, matching the documented contract.
+- Fixed the `raw` modifier (and `escape:'url'`, `'javascript'` etc.) disabling auto-escaping for the whole printed value when applied to only a part of it, e.g. `{$foo|cat:($bar|raw)}` or `{$x ? ($bar|raw) : $foo}` output `$foo` unescaped. Such values are now escaped as a whole; use `{$foo|cat:$bar|raw}` to output the combined value raw [#1215](https://github.com/smarty-php/smarty/issues/1215)
+- Fixed the `raw` modifier (and `escape:'url'`, `'javascript'` etc.) used in a tag that does not print, such as `{$bar = $foo|raw}`, `{if $foo|raw}` or `{$foo|raw assign=bar}`, disabling auto-escaping for the next printed variable when `escape_html` is enabled [#1215](https://github.com/smarty-php/smarty/issues/1215)
+
+
 ## [5.9.1] - 2026-11-27
 - Security: `{html_options}` now escapes `name`, `id` and `class`, and `{html_select_date}` / `{html_select_time}` escape `prefix`, `field_array`, the `*_empty` labels, the formatted option values and texts, and the `year_as_text` value
 - Security: `{html_image}` no longer follows HTTP redirects when reading a remote image while a security policy is active, so a redirect on a trusted host cannot reach a URI outside `$trusted_uri`
