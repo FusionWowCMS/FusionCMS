@@ -55,3 +55,4 @@ $lang['left'] = "چپ";
 $lang['right'] = "راست";
 $lang['remove'] = "حذف";
 $lang['submit_article'] = "ارسال مقاله";
+$lang['new_article'] = "خبر جدید";

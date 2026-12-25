@@ -59,3 +59,4 @@ $lang['left'] = "Esquerda";
 $lang['right'] = "Direita";
 $lang['remove'] = "Remover";
 $lang['submit_article'] = "Enviar artigo";
+$lang['new_article'] = "Nova notícia";
