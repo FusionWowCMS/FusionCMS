@@ -130,12 +130,10 @@ class Language
         $data = json_decode($json, true);
 
         if (is_array($data)) {
-            if (array_key_exists($this->language, $data) && trim((string) $data[$this->language]) !== '') {
-                return $data[$this->language];
-            }
-
-            if (array_key_exists($this->defaultLanguage, $data) && trim((string) $data[$this->defaultLanguage]) !== '') {
-                return $data[$this->defaultLanguage];
+            foreach ($this->getFallbackLanguages() as $language) {
+                if (array_key_exists($language, $data) && trim((string) $data[$language]) !== '') {
+                    return $data[$language];
+                }
             }
 
             foreach ($data as $value) {
@@ -199,27 +197,31 @@ class Language
             $this->load($file);
         }
 
-        // Try to find the string in the current language
-        if (array_key_exists($id, $this->data[$this->language][$file])) {
-            $output = $this->data[$this->language][$file][$id];
-            return $this->formatMessage($output, $args);
-        }
-
-        // If the current language isn't the default language
-        elseif ($this->language != $this->defaultLanguage) {
-            if (!array_key_exists($file, $this->data[$this->defaultLanguage])) {
-                $this->load($file, $this->defaultLanguage);
+        // Look the string up in the current language first, then fall back
+        // to the default language and finally to English
+        foreach ($this->getFallbackLanguages() as $language) {
+            if (!array_key_exists($file, $this->data[$language] ?? [])) {
+                $this->load($file, $language);
             }
 
-            if (array_key_exists($id, $this->data[$this->defaultLanguage][$file])) {
-                $output = $this->data[$this->defaultLanguage][$file][$id];
+            if (array_key_exists($id, $this->data[$language][$file] ?? [])) {
+                $output = $this->data[$language][$file][$id];
                 return $this->formatMessage($output, $args);
-            } else {
-                show_error("Language string not found (" . $id . " in " . $file . ")");
             }
-        } else {
-            show_error("Language string not found (" . $id . " in " . $file . ")");
         }
+
+        show_error("Language string not found (" . $id . " in " . $file . ")");
+    }
+
+    /**
+     * Get the languages to look a string up in, in order of priority:
+     * the current language, the default language and finally English.
+     *
+     * @return array
+     */
+    private function getFallbackLanguages(): array
+    {
+        return array_values(array_unique([$this->language, $this->defaultLanguage, 'english']));
     }
 
     /**
@@ -280,19 +282,15 @@ class Language
             $path = "application/themes/admin/language/" . $language . "/" . $file . ".php";
         }
 
-        // No language file was found, and this is the default language
-        elseif ($language == $this->defaultLanguage) {
-            $this->data[$language][$file] = array();
-            show_error("Language file <b>" . $file . ".php</b> does not exist in application/language/" . $language . "/ or in application/modules/" . $this->CI->template->module_name . "/language/" . $language . "/ or in application/themes/" . $this->CI->template->theme . "/language/" . $language . "/");
-        }
-
-        // No language file was found, but it may exist for the default language
+        // No language file was found for this language;
+        // keep an empty set so get() can fall back to the next language
         else {
             $this->data[$language][$file] = array();
             return;
         }
 
         // Load the requested language file
+        $lang = array();
         require($path);
 
         // Save it to the data array
